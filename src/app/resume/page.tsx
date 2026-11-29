@@ -45,6 +45,7 @@ export default function Resume() {
             <h3>
               {r.title}, {r.company}
             </h3>
+            {r.scope && <p className="when">{r.scope}</p>}
             <p className="when">
               {formatDate(r.start)} to {formatDate(r.end)}
               {r.clients && ` / Clients included ${r.clients.join(", ")}`}

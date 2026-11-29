@@ -13,6 +13,8 @@ export interface Role {
   id: string;
   company: string;
   title: string;
+  /** Printed beside the official title to show real scope. */
+  scope?: string;
   start: string | number;
   end: string | number;
   context?: string;

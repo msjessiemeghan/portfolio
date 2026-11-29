@@ -21,7 +21,6 @@ person:
     linkedin: https://linkedin.com/in/jessiemlacey
     github: https://github.com/msjessiemeghan
   years_experience: 20
-  verify_years: "Resumes say 15+; Art Director role starts 2006, which makes 20. Use 20?"
 
 headlines:
   design-eng: Product designer who builds — design systems in code, apps shipped to the stores
@@ -49,7 +48,9 @@ experience:
   - id: unity
     company: Unity Environmental University
     title: Digital Experience Designer
-    verify_title: "Resume says 'Digital Experience Designer'; elsewhere 'Senior UX / Digital Experience Designer'. Which is official?"
+    # The official title stays as-is (background checks verify it).
+    # `scope` is printed next to it so readers see the real level.
+    scope: Sole designer, leading all UX, UI and design-system work
     start: 2024-04
     end: present
     context: Sole designer on a small Digital Experience team; Student, Applicant and Prospect portals.
@@ -87,9 +88,9 @@ experience:
         tags: [leadership, product]
       - text: >-
           Redesigned the admissions application from 18 static steps into a
-          conditional flow.
+          seven-stage conditional flow (including review) that only asks
+          applicants what applies to them.
         tags: [product, edu]
-        verify: "Six steps or seven stages? Memory says 6-step; the GitHub case study says 7-stage."
       - text: >-
           Replaced a paper-and-email ADA accommodations process with a
           single-screen digital workflow integrated with Salesforce and Adobe Sign.
@@ -127,10 +128,9 @@ experience:
           and analytics), across US, EU and UK regulatory markets.
         tags: [product, health, leadership]
       - text: >-
-          Inherited the EU Digihaler app as static screens and turned them into
-          a working prototype for introducing new features.
+          Inherited the EU Digihaler app as static screens and built a working
+          interactive prototype from them to introduce new features.
         tags: [product, health]
-        verify: "Correct framing? You inherited static screens — did you build the interactive prototype from them?"
       - text: >-
           Rebuilt device-pairing onboarding end to end: wrote the instructional
           content and replaced dense written steps with animations, drawing the
@@ -204,12 +204,10 @@ experience:
           Designed the iconography and end-to-end purchase flow for Peak
           Resorts' Peak Pass, from browsing through checkout.
         tags: [commerce, product]
-        verify: "The master resume lists Peak Pass under Teva. It belongs here at Dirigo (Peak Resorts), right?"
       - text: >-
-          Wrote a symmetry-constraint algorithm to solve a layout problem no
-          design tool could handle.
+          Wrote a symmetry-constraint formula for Everett Collection to solve a
+          layout problem no design tool could handle.
         tags: [design-eng]
-        verify: "Which client/project? One sentence of context makes this much stronger."
       - text: Ran A/B tests and focus groups with marketing to validate design direction.
         tags: [research]
 
@@ -230,8 +228,8 @@ independent:
     role: Sole designer and developer
     status: Live on the App Store and Google Play
     users: 250+
-    stack: [React, Capacitor, TypeScript, Swift, Supabase, Postgres]
-    verify_stack: "Is the front end TypeScript or JavaScript?"
+    launched: 2025
+    stack: [React, TypeScript, Vite, Tailwind, Capacitor, Swift, Supabase, Postgres, Drizzle]
     bullets:
       - text: >-
           Designed, built and shipped a companion-planting and square-foot
@@ -243,11 +241,10 @@ independent:
           subscriptions and one-time purchases.
         tags: [design-eng]
       - text: >-
-          Modeled a 13-state plant lifecycle with per-user planting instances,
-          so the app tells each gardener what to do next for every plant
-          (sow indoors, sow outdoors, transplant).
+          Modeled a 13-state plant lifecycle with per-user planting instances
+          across a 300+ species catalog, so the app tells each gardener what to
+          do next for every plant (sow indoors, sow outdoors, transplant).
         tags: [design-eng, product]
-        verify: "Species count: cover letter says 60+, notes say 50+ vegetables / 267 seed rows. Which number?"
       - text: >-
           Replaced the zone dropdown with location capture, and scoped a
           Supabase Edge Function that derives climate zones and frost dates from
@@ -282,7 +279,7 @@ independent:
 
 skills:
   design: [Product strategy, Interaction design, Information architecture, Design systems, Prototyping, Spec writing, Visual design, Typography, Motion]
-  build: [React, Next.js, HTML, CSS, JavaScript, TypeScript (learning), Supabase, Capacitor, Swift (basic), Git, Storybook]
+  build: [React, Next.js, HTML, CSS, JavaScript, TypeScript (reading and editing; learning to write unaided), Supabase, Capacitor, Swift (basic), Git, Storybook]
   tools: [Figma, Figma Variables, Claude Code, Cursor, Illustrator, After Effects, InDesign]
 
 education:
