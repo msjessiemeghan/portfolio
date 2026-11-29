@@ -1,0 +1,61 @@
+---
+title: A design system for a university’s portals
+summary: As the only designer, I built the token system and component library that unified a university’s Student, Applicant and Prospect portals, then helped move them to one codebase.
+role: Sole designer, Digital Experience team
+year: 2024–present
+status: In production, rolling out module by module
+order: 2
+tags: [design systems, tokens, React, governance]
+---
+
+{/* JESSIE: screens below should have the university logo obscured. Focus on process and the system, as agreed. */}
+
+When I joined Unity Environmental University’s Digital Experience team, I was the only designer, working with a small group of developers and Salesforce implementers. The university had three portals for three kinds of people: prospects thinking about applying, applicants in the middle of it, and enrolled students. Most of those students are working adults learning online.
+
+The portals had been built separately and looked it.
+
+## What I found
+
+I audited the Student Portal codebase first. It was a React app built with shadcn and Tailwind, and it had two color systems at once. The theme file held a full set of tokens, but they were stock defaults that no component used. The components hardcoded hex values inline instead, hundreds of times over.
+
+So the work wasn’t inventing a system from scratch. It was finding the one that already existed in the hardcoded values, naming it, and getting the code to use it.
+
+## Three tiers, two dimensions
+
+<Decision title="Keep portal and theme as separate dimensions">
+
+I built the tokens in Figma Variables in three tiers: primitives, then semantic roles, then component tokens. The portals needed to diverge in places, and there was also a light and dark theme to plan for.
+
+Putting portal and theme in one collection would mean a mode for every combination, multiplying with each new portal. I put them in separate collections instead, so a portal choice and a theme choice compose. Adding a portal adds one mode, not two.
+
+</Decision>
+
+## Getting the code to use it
+
+<Decision title="Override the theme instead of fighting it">
+
+The app regenerated its stock theme files whenever it re-synced with its component source, which would wipe out any edits. Rather than editing those files, I wrote a token contract: one CSS file that maps the stock variable names onto the university’s values and adds the semantic tokens. It’s imported last, so it wins, and it survives every re-sync.
+
+</Decision>
+
+Then I migrated the components. Using a table that mapped each hardcoded hex value to its token, I ran a batch replacement: about 2,262 substitutions across 42 files.
+
+The values the table couldn’t map turned out to be the most useful output. They sorted into four groups: drift to collapse (three slightly different error reds), existing primitives with no semantic name yet, two genuinely new token families (success surfaces and financial-aid status chips), and a palette for personality and career badges that needed its own decision. That list became the roadmap for the rest of the system.
+
+{/* JESSIE: a before/after of one component, or a slice of the hex→token table, would land here beautifully. */}
+
+## Components
+
+With the tokens settled, I specced and built the components in waves: atoms, then molecules like table rows, accordion rows, key-value rows and search, each as a bound Figma component set and in code. About 35 of the 43 core components are done. The remaining ones are page-level assemblies of parts that already exist.
+
+## One portal instead of three
+
+The system made a bigger decision possible. I helped make the case for folding the Applicant Portal into a single, stage-aware Student Portal. Applicants see the parts that fit where they are in the process; enrolled students see everything. The separate matriculation steps became a guided, step-by-step mode inside the portal.
+
+With director-level buy-in, the team adopted the design system as the standard, committed to one portal, and started moving off Salesforce Experience Cloud to an in-house Next.js and React stack, with the token contract as the bridge between Figma and code.
+
+{/* JESSIE: what changed for students or staff once modules shipped? Even one concrete observation helps. */}
+
+## What I’d do differently
+
+{/* JESSIE: one honest paragraph. Governance came up early as a priority — maybe that's the story? */}

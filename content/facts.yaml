@@ -1,0 +1,292 @@
+# ---------------------------------------------------------------
+# FACT BANK — the single source of truth for the site, the web
+# resume, and every tailored resume / cover letter.
+#
+# Rules:
+#   • If it isn't in this file, it doesn't go in an application.
+#   • Fix a fact here once; everything downstream inherits it.
+#   • `verify: "<question>"` marks a line Jessie hasn't confirmed.
+#     Tailored documents must skip any bullet that still has one.
+#   • Tags drive tailoring: design-eng, product, systems, leadership,
+#     health, edu, commerce, brand, motion, 0-to-1, ai, research.
+# ---------------------------------------------------------------
+
+person:
+  name: Jessie Lacey
+  location: Windham, Maine (remote)
+  email: msjessiemeghan@gmail.com
+  phone: 207.232.2417
+  links:
+    site: https://jessiemlacey.com
+    linkedin: https://linkedin.com/in/jessiemlacey
+    github: https://github.com/msjessiemeghan
+  years_experience: 20
+  verify_years: "Resumes say 15+; Art Director role starts 2006, which makes 20. Use 20?"
+
+headlines:
+  design-eng: Product designer who builds — design systems in code, apps shipped to the stores
+  product: Staff-level product designer for complicated, multi-role software
+  default: Design systems for complicated places
+
+summaries:
+  design-eng: >-
+    I design products and write the code that ships them. I built and
+    shipped GrowWise — UX, design system, Supabase backend, React/Capacitor
+    front end, and a native Swift in-app-purchase plugin — to 250+ users on
+    the App Store and Google Play. At Unity Environmental University I
+    architected a three-tier token system and migrated a React codebase onto
+    it. Twenty years in, from art direction to design systems, the through-line
+    is the same: the design and the implementation are one problem.
+  product: >-
+    Twenty years designing for complicated places: a regulated smart-inhaler
+    ecosystem across three markets, a university's multi-portal platform as
+    its sole designer, and a consumer app I designed and shipped myself. I
+    build design departments and design systems from nothing, write the specs
+    that get stakeholders aligned, and work best with lots of autonomy and
+    very little ceremony.
+
+experience:
+  - id: unity
+    company: Unity Environmental University
+    title: Digital Experience Designer
+    verify_title: "Resume says 'Digital Experience Designer'; elsewhere 'Senior UX / Digital Experience Designer'. Which is official?"
+    start: 2024-04
+    end: present
+    context: Sole designer on a small Digital Experience team; Student, Applicant and Prospect portals.
+    bullets:
+      - text: >-
+          Lead UX strategy and design-system architecture across the
+          university's portal ecosystem (Student, Applicant, Prospect) as the
+          sole designer on a small Digital Experience team.
+        tags: [product, systems, leadership, edu]
+      - text: >-
+          Architected a three-tier token system (primitives → semantic →
+          component) in Figma Variables, with separate collections for portal
+          and light/dark theme so they compose instead of multiplying.
+        tags: [systems, design-eng]
+      - text: >-
+          Wrote a token-contract override that sits on top of the stock
+          shadcn/Tailwind theme and survives re-syncs, then migrated the React
+          codebase onto it: ~2,262 hardcoded-hex substitutions across 42 files,
+          with the leftover list becoming the roadmap for missing tokens.
+        tags: [design-eng, systems]
+      - text: >-
+          Specced and built ~35 of 43 core components as bound Figma component
+          sets and in code, from atoms through molecules (tables, accordions,
+          key-value rows, search).
+        tags: [systems, design-eng]
+      - text: >-
+          Helped lead the decision to fold the Applicant Portal into a single
+          stage-aware Student Portal, and designed the guided, step-by-step
+          matriculation flow that replaces the separate portal.
+        tags: [product, edu]
+      - text: >-
+          Got director-level buy-in for three platform decisions: adopt the
+          design system as the standard, move to one portal, and move off
+          Salesforce Experience Cloud to an in-house Next.js/React stack.
+        tags: [leadership, product]
+      - text: >-
+          Redesigned the admissions application from 18 static steps into a
+          conditional flow.
+        tags: [product, edu]
+        verify: "Six steps or seven stages? Memory says 6-step; the GitHub case study says 7-stage."
+      - text: >-
+          Replaced a paper-and-email ADA accommodations process with a
+          single-screen digital workflow integrated with Salesforce and Adobe Sign.
+        tags: [product, edu]
+      - text: >-
+          Built four React learning games and a personality-quiz profile system
+          for the Prospect Portal.
+        tags: [design-eng, edu, 0-to-1]
+      - text: >-
+          Built a Wireframe Review Builder: enter the stakeholders, the
+          screens, and the meeting's goal, and it predicts likely questions and
+          generates the review deck, with an agenda and a timer.
+        tags: [design-eng, ai, leadership]
+      - text: >-
+          Experience design lead on Una Careers, an AI career platform: four
+          pathways, four journey stages, and the data boundary between course
+          outcomes and FERPA-protected assessment data.
+        tags: [ai, product, edu]
+      - text: >-
+          Mentor and direct temporary design contractors on the design system
+          and craft standards.
+        tags: [leadership]
+
+  - id: teva
+    company: Teva Pharmaceuticals
+    title: UX/UI Product Design Lead
+    start: 2021-11
+    end: 2023-11
+    context: Digihaler smart-inhaler ecosystem — patient app (iOS, Android, web) and clinician dashboard; FDA, EU MDR, MHRA.
+    bullets:
+      - text: >-
+          Led UX for the Digihaler smart-inhaler ecosystem: the patient
+          companion app on iOS, Android and web, and the clinician dashboard
+          (adherence monitoring, clinical alerts and notifications, reporting
+          and analytics), across US, EU and UK regulatory markets.
+        tags: [product, health, leadership]
+      - text: >-
+          Inherited the EU Digihaler app as static screens and turned them into
+          a working prototype for introducing new features.
+        tags: [product, health]
+        verify: "Correct framing? You inherited static screens — did you build the interactive prototype from them?"
+      - text: >-
+          Rebuilt device-pairing onboarding end to end: wrote the instructional
+          content and replaced dense written steps with animations, drawing the
+          vectors in Illustrator and animating them in After Effects.
+        tags: [product, motion, health]
+      - text: >-
+          Built the design system used by three other designers, and ran
+          workshops on craft and technique.
+        tags: [systems, leadership]
+      - text: >-
+          Partnered with an external UX research firm and with Teva's hardware
+          team, who built and tested the inhaler the app pairs with.
+        tags: [research, health]
+      - text: >-
+          Owned App Store and Google Play creative specs across external
+          development partners.
+        tags: [product]
+
+  - id: self
+    company: Self-employed
+    title: Creative Director / Product Designer
+    start: 2020-07
+    end: 2021-11
+    clients: [Nosh, Slab, Empire, High Pines Cannabis, Maine Cannabis Chronicle]
+    bullets:
+      - text: >-
+          Led brand, packaging and product work for healthcare, fintech,
+          cannabis, blockchain and restaurant clients, assembling writers,
+          illustrators and developers to fit each engagement.
+        tags: [brand, leadership]
+      - text: >-
+          Coordinated with POS, e-commerce and menu-aggregator partners to keep
+          live client products consistent.
+        tags: [commerce]
+
+  - id: kenzai
+    company: Kenzai
+    title: UX Design Director
+    note: Sole designer at an early-stage startup.
+    start: 2020-01
+    end: 2020-07
+    bullets:
+      - text: >-
+          Sole designer at an early-stage startup: owned the marketing funnel
+          and membership sign-up, and built the design library from scratch.
+        tags: [product, 0-to-1, systems]
+      - text: Produced video and animation for social ad campaigns.
+        tags: [motion, brand]
+
+  - id: dirigo
+    company: Dirigo Design & Development
+    title: Director of UX & Design
+    start: 2010-11
+    end: 2020-01
+    clients: [Johnny's Selected Seeds, Big Sky Resort, Peak Resorts, Everett Collection, Maine Health Access Foundation, Sugarloaf, Androscoggin Bank]
+    bullets:
+      - text: >-
+          Built the design department and managed one to two designers, leading
+          all UX, visual design and front-end work across responsive web,
+          e-commerce and print for ten years.
+        tags: [leadership, product]
+      - text: >-
+          Built a modular, CSS3- and SVG-based design system in 2010, years
+          before component libraries were standard practice.
+        tags: [systems, design-eng]
+      - text: >-
+          Designed large-scale resort e-commerce, including a custom CMS for
+          lift-ticket and season-pass sales and the purchase experience.
+        tags: [commerce, product]
+      - text: >-
+          Designed the iconography and end-to-end purchase flow for Peak
+          Resorts' Peak Pass, from browsing through checkout.
+        tags: [commerce, product]
+        verify: "The master resume lists Peak Pass under Teva. It belongs here at Dirigo (Peak Resorts), right?"
+      - text: >-
+          Wrote a symmetry-constraint algorithm to solve a layout problem no
+          design tool could handle.
+        tags: [design-eng]
+        verify: "Which client/project? One sentence of context makes this much stronger."
+      - text: Ran A/B tests and focus groups with marketing to validate design direction.
+        tags: [research]
+
+  - id: mhd
+    company: Maine Home + Design Magazine
+    title: Art Director
+    start: 2006
+    end: 2010
+    bullets:
+      - text: >-
+          Built and ran the magazine's design department, owning typography,
+          layout and visual design for every issue.
+        tags: [brand, leadership]
+
+independent:
+  - id: growwise
+    name: GrowWise
+    role: Sole designer and developer
+    status: Live on the App Store and Google Play
+    users: 250+
+    stack: [React, Capacitor, TypeScript, Swift, Supabase, Postgres]
+    verify_stack: "Is the front end TypeScript or JavaScript?"
+    bullets:
+      - text: >-
+          Designed, built and shipped a companion-planting and square-foot
+          gardening app to 250+ users on the App Store and Google Play: UX,
+          design system, Supabase backend, React/Capacitor front end.
+        tags: [design-eng, 0-to-1, product]
+      - text: >-
+          Wrote a native Swift module and a custom in-app-purchase plugin for
+          subscriptions and one-time purchases.
+        tags: [design-eng]
+      - text: >-
+          Modeled a 13-state plant lifecycle with per-user planting instances,
+          so the app tells each gardener what to do next for every plant
+          (sow indoors, sow outdoors, transplant).
+        tags: [design-eng, product]
+        verify: "Species count: cover letter says 60+, notes say 50+ vegetables / 267 seed rows. Which number?"
+      - text: >-
+          Replaced the zone dropdown with location capture, and scoped a
+          Supabase Edge Function that derives climate zones and frost dates from
+          historical weather data, so the app works outside the USDA zone system.
+        tags: [design-eng, product]
+      - text: >-
+          Animated the plant-lifecycle loading sequence, seed to fruit, in
+          Illustrator and After Effects.
+        tags: [motion]
+
+  - id: rootlab
+    name: RootLab
+    role: Sole designer and developer
+    status: In development
+    bullets:
+      - text: >-
+          Building a hydroponics companion app (Kratky, DWC, custom setups) on a
+          separate Supabase project, with Sign in with Apple and
+          subscription plus one-time purchase.
+        tags: [design-eng, 0-to-1]
+
+  - id: culdesuck
+    name: Cul-de-Suck (working title)
+    role: Designer and maker
+    status: In development
+    bullets:
+      - text: >-
+          Designing a board game about building McMansions, with stackable
+          building-component pieces I model and 3D print myself, and Zoning
+          Board and HOA cards as the conflicts.
+        tags: [brand, 0-to-1]
+
+skills:
+  design: [Product strategy, Interaction design, Information architecture, Design systems, Prototyping, Spec writing, Visual design, Typography, Motion]
+  build: [React, Next.js, HTML, CSS, JavaScript, TypeScript (learning), Supabase, Capacitor, Swift (basic), Git, Storybook]
+  tools: [Figma, Figma Variables, Claude Code, Cursor, Illustrator, After Effects, InDesign]
+
+education:
+  - school: University of Maine, Orono
+    degree: BA, New Media; minor in Studio Art
+    years: 2000–2005
+    note: Started as a Computer Science major.
