@@ -53,16 +53,14 @@ Companion planting is the reason people garden in squares, but charts of good an
 
 <Decision title="Filter the seed box by what’s already in the bed">
 
-Instead of a reference chart, the seed box filters itself. Pick the plants already in a bed and it narrows to seeds compatible with all of them, and you can combine that with timing (“Sow now”). In the bed, outlines mark which neighbors help and which compete.
+Instead of a reference chart, the seed box filters itself. Pick the plants already in a bed and it narrows to seeds compatible with all of them, and you can combine that with timing (“Sow now”). Select a plant in the bed and its neighbors light up: green for companions, red for combatants.
 
 </Decision>
-
-{/* JESSIE: confirm the green/red outlines mean good/bad companions, and correct this if not. */}
 
 <Phones
   shots={[
     { src: "/work/growwise/seed-box-companions.webp", alt: "Seed box filtered to seeds compatible with both kale and beet that can be sown now: buckwheat and cilantro.", label: "Seed box" },
-    { src: "/work/growwise/grid-companions.webp", alt: "A bed with plant squares outlined in green and red to show companion relationships.", label: "Companions in the bed" },
+    { src: "/work/growwise/grid-companions.webp", alt: "A bed with one plant selected; its neighbors are outlined green for companions and red for combatants.", label: "Companions in the bed" },
   ]}
 />
 
@@ -99,7 +97,7 @@ I did all of it: the UX, the design system, the Supabase backend (Postgres, auth
   caption="The loading sequence: roots, flowers, a visiting bee, a ripe tomato."
 />
 
-{/* JESSIE: say in one sentence how the loading sequence and the plant illustrations were made (tools and process). Be specific — it's a craft question reviewers will ask. */}
+The plant illustrations started as my own watercolors. I used them as the style reference for generating illustrations across the whole catalog, so 300+ species share one hand-painted look. The loading sequence follows the same approach: I composed the frames in Photoshop with AI assistance and animated them in After Effects. The first version, drawn in Illustrator, is the one this replaced.
 
 ## What happened
 

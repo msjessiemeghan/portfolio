@@ -251,10 +251,15 @@ independent:
           historical weather data, so the app works outside the USDA zone system.
         tags: [design-eng, product]
       - text: >-
-          Animated the plant-lifecycle loading sequence, seed to fruit, in
-          Illustrator and After Effects.
-        tags: [motion]
-        verify: "The loading video looks painterly rather than vector. How were it and the plant illustrations made?"
+          Art-directed and animated the plant-lifecycle loading sequence:
+          frames composed in Photoshop with AI assistance, animated in After
+          Effects (the first version was drawn in Illustrator).
+        tags: [motion, ai]
+      - text: >-
+          Painted watercolor plant studies and used them as the style
+          reference for generated illustrations across the 300+ species
+          catalog, so every plant shares one hand-drawn look.
+        tags: [brand, ai, design-eng]
 
   - id: rootlab
     name: RootLab
