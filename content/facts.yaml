@@ -254,6 +254,7 @@ independent:
           Animated the plant-lifecycle loading sequence, seed to fruit, in
           Illustrator and After Effects.
         tags: [motion]
+        verify: "The loading video looks painterly rather than vector. How were it and the plant illustrations made?"
 
   - id: rootlab
     name: RootLab
@@ -268,14 +269,23 @@ independent:
 
   - id: culdesuck
     name: Cul-de-Suck (working title)
-    role: Designer and maker
+    role: Game designer and developer
     status: In development
     bullets:
       - text: >-
-          Designing a board game about building McMansions, with stackable
-          building-component pieces I model and 3D print myself, and Zoning
-          Board and HOA cards as the conflicts.
-        tags: [brand, 0-to-1]
+          Designing a board game about building McMansions, and built a
+          playable web version with bot opponents that each play a different
+          strategy, an isometric street, and a scored Appraisal Night.
+        tags: [design-eng, 0-to-1, product]
+      - text: >-
+          Built a balance lab that plays the rulebook draft hundreds of
+          seasons at a time and charts win share against fair share, point
+          sources, card win rates and lot-position effects, so rule changes
+          are tested by simulation before play tests.
+        tags: [design-eng, systems, data-viz]
+      - text: >-
+          Modeling stackable room-block pieces to 3D print myself.
+        tags: [brand]
 
 skills:
   design: [Product strategy, Interaction design, Information architecture, Design systems, Prototyping, Spec writing, Visual design, Typography, Motion]

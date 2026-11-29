@@ -54,7 +54,8 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
         </dl>
       </header>
       <div className="prose">
-        <MDXRemote source={w.body} components={mdxComponents} />
+        {/* Case studies are first-party files, so JS expressions (e.g. arrays of screenshots) are allowed; dangerous JS stays blocked. */}
+        <MDXRemote source={w.body} components={mdxComponents} options={{ blockJS: false, blockDangerousJS: true }} />
         {next && next.slug !== slug && (
           <p className="next-case">
             Next: <Link href={`/work/${next.slug}/`}>{next.title}</Link>

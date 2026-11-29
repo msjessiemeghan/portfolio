@@ -1,15 +1,90 @@
 ---
 title: Cul-de-Suck
-summary: A board game about building McMansions, with pieces I model and 3D print myself. Working title.
-role: Designer and maker
+summary: A board game about building McMansions. I built a playable digital version with bot opponents, and a balance lab that plays hundreds of seasons to test the rules.
+role: Game designer and developer
 year: 2026
 status: In development
-order: 8
-tags: [game design, 3D printing, physical product]
+order: 3
+tags: [game design, simulation, data visualization, 3D printing]
 ---
 
-Players build houses on cul-de-sac lots out of stackable building components, adding stories, turrets and garages. The Zoning Board and the HOA show up as cards that cause problems.
+Cul-de-Suck (a working title) is a board game about the worst houses on the street. Players build on cul-de-sac lots out of stackable room blocks: garage bays, great rooms, Zoom rooms, a Palladian window or two. The HOA and the neighbors cause problems along the way. After twelve rounds, Appraisal Night decides whose house is worth the most, and the awards decide whose is the most ridiculous.
 
-I model the pieces and print them on my own printer, so the design changes from one play test to the next.
+It’s inspired by McMansion Hell, and the physical pieces are meant to be 3D printed. Before printing anything, though, I needed to know the rules worked.
 
-{/* JESSIE: photos of printed pieces and a play test, please. This is the project people will remember. */}
+<Figure
+  wide
+  src="/work/cul-de-suck/board.webp"
+  alt="An isometric cul-de-sac with five houses built from stacked room blocks, trees, mailboxes, and red encroachment squares on the lot lines."
+  caption="A finished street. The red squares on the lot lines are encroachment squares worth +2 to +4 if you build into them."
+/>
+
+## A playable game, not a mockup
+
+<Decision title="Build the game digitally before building it physically">
+
+Play-testing a board game means gathering people, and every rule change means another session. So I built the game as a web app first: an isometric street, a showroom of room blocks to buy, Neighbors from Hell and HOA cards, and bot opponents that each play a different strategy.
+
+Now one play test needs one person, and a rule change is an edit, not a reprint.
+
+</Decision>
+
+<Figure
+  wide
+  src="/work/cul-de-suck/appraisal-night.webp"
+  alt="Game screen during Appraisal Night: a house with its score breakdown (square footage, shade from a neighbor's tower, violations, uncapped stacks), the running appraisals, and the player's cards and showroom."
+  caption="Appraisal Night walks through each house and shows exactly where its score came from, so players can see why they lost."
+/>
+
+<Figure
+  wide
+  src="/work/cul-de-suck/award-garage-mahal.webp"
+  alt="Award card reading Majority Award, Garage Mahal, the most garage bays, given to Neighbor from Hell for 5 points."
+  caption="The awards are where the jokes live, and they’re also a scoring lever."
+/>
+
+## The balance lab
+
+Bots that play the game can also play it thousands of times.
+
+<Decision title="Test the rule sheet with simulation, and save people for testing fun">
+
+The balance lab runs bots against the rulebook draft for hundreds of seasons at a time. Pick who lives on the street, change any number on the rule sheet, and run it again. It answers the questions play testers can’t answer in an afternoon: does a strategy win more than its fair share, where do the points actually come from, does lot position or turn order matter, which cards are too strong?
+
+</Decision>
+
+<Figure
+  wide
+  src="/work/cul-de-suck/balance-lab.webp"
+  alt="Balance lab: seven bot strategies over 500 games. Tower wins 20%, 1.4 times its fair share of 14%; House-Poor wins 9%. A second chart breaks each strategy's score into square footage, awards, and penalties."
+  caption="500 games, seven players. The headline is written from the results, not a fixed label."
+/>
+
+This run flags real problems to fix. Tower wins 20% of games against a fair share of 14%. House-Poor builds the most square footage but finishes last, because its debt penalties wipe out the gain. Some cards are too strong: players who play Garage Sale, Friend on the HOA Board or Doorbell Camera Footage win about 21–22% of the time.
+
+<Figure
+  wide
+  src="/work/cul-de-suck/balance-lab-cards.webp"
+  alt="Tables of Neighbors from Hell cards with plays per 100 games and win rates, HOA cards applied per 100 games, and win share by lot position."
+/>
+
+<Figure
+  wide
+  src="/work/cul-de-suck/balance-lab-sample-season.webp"
+  alt="One simulated game drawn as a plat: seven lots with room blocks marked by type and story count, encroachment squares on the lot lines, and a score table."
+  caption="Any single game can be drawn as a plat, so a strange result can be traced back to the houses that produced it."
+/>
+
+{/* JESSIE: what did you change in the rules because of the lab? One before/after (e.g. "Tower went from 20% to 15% after...") would make this section land. */}
+
+## Making it physical
+
+The room blocks are designed to stack, and I model and print them myself. The digital version is where the rules get settled first.
+
+{/* JESSIE: add photos of printed pieces when you have them. */}
+
+## What I’d do next
+
+- Tune the outliers the lab found, then re-run until every strategy sits near its fair share.
+- Play test with people for the thing simulation can’t measure: whether it’s fun.
+- Print a full set of pieces.

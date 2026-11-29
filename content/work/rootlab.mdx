@@ -4,14 +4,31 @@ summary: A hydroponics companion app, in progress, built on what I learned shipp
 role: Sole designer and developer
 year: 2026
 status: In development
-order: 7
+order: 8
 tags: [0-to-1, mobile, Supabase]
 ---
 
-RootLab started with my own Kratky setup and the notebook of nutrient schedules next to it.
+RootLab started with my own Kratky setup and the notebook of pH readings and nutrient math next to it.
 
-Version one covers three methods (Kratky, deep water culture, and custom setups), with guidance that helps a new grower pick the right one. It runs on its own Supabase project with Sign in with Apple, and offers both a subscription and a one-time purchase.
+## Plans and grows
 
-The accent color is ultraviolet, after grow lights. You may have noticed it on this site.
+<Decision title="Separate the recipe from the run">
 
-{/* JESSIE: add the data model sketch or first screens when you have them. Working in public is the point. */}
+A plan is the recipe: a crop, a method, a substrate and a nutrient program. A grow is one run of that plan in a real container, with its own start date, its own sites and its own readings. Keeping them apart means a good plan can be run again, and two grows of the same plan can be compared.
+
+</Decision>
+
+<Phones
+  caption="My grows, one grow’s container laid out site by site, and its readings and doses."
+  shots={[
+    { src: "/work/rootlab/grows.webp", alt: "Grows screen listing four Kratky grows such as Arugula, Misome and Mache in a 7 gallon tote with 12 plants.", label: "Grows" },
+    { src: "/work/rootlab/grow-layout.webp", alt: "A grow's specs: Kratky in clay pebbles, a 7 gallon tote, and a 6 by 4 grid of 24 sites showing which hold arugula, misome or mache and how many days old each is.", label: "Sites" },
+    { src: "/work/rootlab/grow-readings.webp", alt: "Reading log with pH, EC, temperature and volume entries, one with a photo, and a dosage section listing grams per gallon for seedlings and established plants.", label: "Readings and dosage" },
+  ]}
+/>
+
+The container is drawn as its actual grid of net-pot sites, so starting a seed is a tap on an empty site. Readings (pH, EC, water temperature and volume, with an optional photo) go into a log, and the dosage section works out grams per gallon for each stage of the nutrient program.
+
+Version one covers three methods: Kratky, deep water culture and custom setups, with guidance that helps a new grower pick one. It runs on its own Supabase project with Sign in with Apple, and offers both a subscription and a one-time purchase.
+
+{/* JESSIE: one line on what you learned from GrowWise that changed how you built RootLab. */}

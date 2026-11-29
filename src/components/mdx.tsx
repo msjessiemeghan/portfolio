@@ -1,4 +1,11 @@
 import type { ReactNode } from "react";
+import { LoopVideo } from "./LoopVideo";
+
+/** Prefix a public asset path with the site's base path (GitHub Pages subfolder). */
+export function asset(path: string): string {
+  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  return `${base}${path.startsWith("/") ? path : `/${path}`}`;
+}
 
 /** A design decision: what was chosen, and why. The core unit of every case study. */
 export function Decision({ title, children }: { title: string; children: ReactNode }) {
@@ -10,4 +17,57 @@ export function Decision({ title, children }: { title: string; children: ReactNo
   );
 }
 
-export const mdxComponents = { Decision };
+/** One image with a caption. `wide` lets it run past the text column. */
+export function Figure({
+  src,
+  alt,
+  caption,
+  wide = false,
+}: {
+  src: string;
+  alt: string;
+  caption?: string;
+  wide?: boolean;
+}) {
+  return (
+    <figure className={wide ? "figure figure-wide" : "figure"}>
+      <img src={asset(src)} alt={alt} loading="lazy" decoding="async" />
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  );
+}
+
+interface Shot {
+  src: string;
+  alt: string;
+  label?: string;
+}
+
+/** A row of phone screenshots, each with a short label. Scrolls sideways on small screens. */
+export function Phones({ shots, caption }: { shots: Shot[]; caption?: string }) {
+  return (
+    <figure className="figure figure-wide phones">
+      <div className="phones-row">
+        {shots.map((s) => (
+          <div key={s.src} className="phone">
+            <img src={asset(s.src)} alt={s.alt} loading="lazy" decoding="async" />
+            {s.label && <span className="phone-label">{s.label}</span>}
+          </div>
+        ))}
+      </div>
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  );
+}
+
+/** A short silent loop, e.g. a loading animation. */
+export function Loop(props: { src: string; poster: string; caption?: string; alt: string }) {
+  return (
+    <figure className="figure loop">
+      <LoopVideo src={asset(props.src)} poster={asset(props.poster)} alt={props.alt} />
+      {props.caption && <figcaption>{props.caption}</figcaption>}
+    </figure>
+  );
+}
+
+export const mdxComponents = { Decision, Figure, Phones, Loop };

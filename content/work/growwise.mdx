@@ -12,56 +12,103 @@ tags: [0-to-1, mobile, data modeling, design system]
 
 GrowWise started as a physical thing: a 3D-printed labeling system for my own raised beds. The labels told me what was planted where. They couldn’t tell me what to do next, and that was the question I kept asking every week of the season.
 
+<Phones
+  caption="The garden as beds, the same garden as a list of next steps, and the planting calendar for my zone."
+  shots={[
+    { src: "/work/growwise/grid.webp", alt: "A 4 by 8 foot bed laid out as a grid of plant illustrations, each tagged Now or with days remaining.", label: "Beds" },
+    { src: "/work/growwise/list-next-step.webp", alt: "My Plantings list sorted by next step, showing each plant's stage, bed and expected next milestone.", label: "Next steps" },
+    { src: "/work/growwise/calendar.webp", alt: "Planting calendar with colored bars for start indoors, direct sow, transplant and harvest, and dashed frost lines.", label: "Calendar" },
+  ]}
+/>
+
 ## The problem
 
-Most gardening apps are encyclopedias. You look up a plant and get a wall of facts. What a gardener actually needs to know is narrower and changes with time: for each plant in my garden, in my climate, what’s the next thing I should do, and when?
+Most gardening apps are encyclopedias. You look up a plant and get a wall of facts. What a gardener needs is narrower, and it changes every week: for each plant in my garden, in my climate, what’s the next thing to do, and when?
 
-That question is really about data, not screens. Answering it means knowing where the user is, their frost dates, where each plant is in its life, and what it’s planted next to.
+That question is about data more than screens. Answering it means knowing where the user is, their frost dates, where each plant is in its life, and what it’s planted next to.
 
 ## The plant is a state machine
 
-<Decision title="Model each planting as an instance moving through 13 states">
+<Decision title="Model each planting as an instance moving through a lifecycle">
 
-A plant in the catalog and a plant in someone’s garden are different things. I split them: a shared species record holds timing data, and each user gets planting instances that move through a 13-state lifecycle, from seed through sowing, transplanting, flowering and fruiting to seed saving.
+A plant in the catalog and a plant in someone’s garden are different things. I split them: a shared species record holds the timing data, and each planting a user adds is its own instance that moves through a 13-state lifecycle, from planned through sowing, germination, growth and fruiting to seed collecting.
 
-This one data-model decision made the main screen possible. The home view isn’t a list of plants. It’s a list of next steps, sorted by urgency, because every instance knows its current state and the next transition.
+That data-model decision is what makes the main view possible. Every square in a bed shows either “Now” or the days until its next step, and the list view can sort the whole garden by what needs doing first, because every instance knows its current state and its next transition.
 
 </Decision>
 
-{/* JESSIE: add a diagram of the 13 states here. A simple SVG is ideal — it's a chance to show you can draw systems, not just screens. */}
+<Phones
+  caption="Each planting shows where it is in its life, what ripe looks like, and the one action that moves it forward."
+  shots={[
+    { src: "/work/growwise/seed-lifecycle.webp", alt: "Lettuce detail sheet with a lifecycle track from Planned to Seed Collecting, currently Growing, and a harvest-overdue alert.", label: "Lifecycle" },
+    { src: "/work/growwise/seed-action.webp", alt: "Lettuce card over the bed with start, sow and transplant windows and a Ready to Harvest button.", label: "Next action" },
+  ]}
+/>
 
-The catalog covers more than 300 species. I compiled sowing and transplant timing for them and loaded it as seed data, so the notification system could work out dates against each user’s frost dates.
+The catalog covers more than 300 species. I compiled sowing, transplant and harvest timing for them and loaded it as seed data, so the app can work out every date against each gardener’s own frost dates.
+
+## Companions, at the moment of choosing
+
+Companion planting is the reason people garden in squares, but charts of good and bad neighbors are hard to use while you’re actually deciding what goes where.
+
+<Decision title="Filter the seed box by what’s already in the bed">
+
+Instead of a reference chart, the seed box filters itself. Pick the plants already in a bed and it narrows to seeds compatible with all of them, and you can combine that with timing (“Sow now”). In the bed, outlines mark which neighbors help and which compete.
+
+</Decision>
+
+{/* JESSIE: confirm the green/red outlines mean good/bad companions, and correct this if not. */}
+
+<Phones
+  shots={[
+    { src: "/work/growwise/seed-box-companions.webp", alt: "Seed box filtered to seeds compatible with both kale and beet that can be sown now: buckwheat and cilantro.", label: "Seed box" },
+    { src: "/work/growwise/grid-companions.webp", alt: "A bed with plant squares outlined in green and red to show companion relationships.", label: "Companions in the bed" },
+  ]}
+/>
 
 ## Location, not dropdowns
 
-The first version asked users to pick their USDA zone from a dropdown. Many people don’t know their zone, and anyone outside the US doesn’t have one.
+The first version asked people to pick their USDA zone from a dropdown. Plenty of gardeners don’t know their zone, and anyone outside the US doesn’t have one.
 
 <Decision title="Ask for location once, on a tap, and derive the climate">
 
-I replaced the dropdown with a single “Use my location” button. The app stores raw coordinates and derives the climate data from them. It never requests location on page load, because a permission prompt with no context is the fastest way to get denied.
+I replaced the dropdown with a single “Use my location” button. The app stores coordinates and derives the climate from them. It never asks for location on page load, because a permission prompt with no context is the fastest way to get denied.
 
-For users outside the US, I scoped a Supabase Edge Function that derives an equivalent zone and frost dates from historical weather data for any coordinates.
+For people outside the US, a Supabase Edge Function derives an equivalent zone and frost dates from historical weather data for any coordinates.
 
 </Decision>
 
+## Closing the season
+
+A garden doesn’t end; it rolls into next year. The season summary counts what finished, what died and what’s still going, lists the seeds saved for next year, and lets perennials restart without being re-entered.
+
+<Figure
+  src="/work/growwise/season-summary.webp"
+  alt="Season summary: 7 completed plantings, 34 died, 152 still active; seeds saved; a perennial marigold ready to restart; harvest dates."
+  caption="The season summary, from my own garden this year."
+/>
+
 ## Building it
 
-I did all of it: the UX, the design system, the Supabase backend (Postgres and auth), and the React front end wrapped in Capacitor for iOS and Android. App Store subscriptions needed a native Swift module and a custom in-app-purchase plugin, so I wrote those too.
+I did all of it: the UX, the design system, the Supabase backend (Postgres, auth and Edge Functions), and a React and TypeScript front end wrapped for iOS and Android. App Store subscriptions needed a native Swift module and a custom in-app-purchase plugin, so I wrote those too.
 
-{/* JESSIE: add 2–3 screens here (home / next steps, seed box filters, calendar). Real screenshots, phone-framed or not, your call. */}
+<Loop
+  src="/work/growwise/loading.mp4"
+  poster="/work/growwise/loading-poster.webp"
+  alt="Loading animation: a tomato plant grows from roots to flower to a ripe red tomato."
+  caption="The loading sequence: roots, flowers, a visiting bee, a ripe tomato."
+/>
 
-The seed box is the planning view: search and filter by botanical family, companions, or what you can sow right now, with list, season-summary and calendar views.
-
-The loading sequence is a small piece of craft I’m proud of: a plant growing from seed to fruit, drawn in Illustrator and animated in After Effects.
+{/* JESSIE: say in one sentence how the loading sequence and the plant illustrations were made (tools and process). Be specific — it's a craft question reviewers will ask. */}
 
 ## What happened
 
 GrowWise is live on both stores with 250+ users and paying subscribers.
 
-{/* JESSIE: add the one or two things you learned from real users after launch — what you changed because of feedback. Ashby specifically asks for "iterated through user feedback". */}
+{/* JESSIE: add the one or two things you changed because of real users' feedback. Ashby asks specifically for "iterated through user feedback". */}
 
 ## What I’d do next
 
-- Convert more free users to paid, starting with the moment a user first gets a useful next-step notification.
+- Convert more free users to paid, starting with the moment someone gets their first useful next-step notification.
 - Seed company affiliate partnerships, so the seed box can link to where to buy.
-- Bring what I’ve learned into RootLab, the hydroponics app I’m building on the same foundation.
+- Carry what I’ve learned into RootLab, the hydroponics app I’m building on the same foundation.

@@ -496,3 +496,53 @@ a:hover {
     text-decoration: none;
   }
 }
+
+/* ---------- Case study media ---------- */
+
+.figure {
+  margin: var(--space-4) 0;
+}
+.figure img,
+.figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--rule);
+  background: var(--ground);
+}
+.figure figcaption {
+  margin-top: var(--space-1);
+  font-size: var(--step--1);
+  color: var(--muted);
+  max-width: 60ch;
+}
+/* Wide figures break out of the 66ch text column to the page gutter. */
+.figure-wide {
+  width: calc(100vw - 2 * var(--gutter));
+  max-width: 82rem;
+}
+.phones-row {
+  display: flex;
+  gap: var(--space-3);
+  overflow-x: auto;
+  padding-bottom: var(--space-1);
+  scroll-snap-type: x mandatory;
+}
+.phone {
+  flex: 0 0 clamp(11rem, 22vw, 15rem);
+  scroll-snap-align: start;
+}
+.phone img {
+  border-radius: 22px;
+}
+.phone-label {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: var(--step--1);
+  font-weight: 700;
+}
+.loop video {
+  max-width: 17rem;
+  border-radius: 22px;
+}
