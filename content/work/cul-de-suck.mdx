@@ -57,10 +57,10 @@ The balance lab runs bots against the rulebook draft for hundreds of seasons at 
   wide
   src="/work/cul-de-suck/balance-lab.webp"
   alt="Balance lab: seven bot strategies over 500 games. Tower wins 20%, 1.4 times its fair share of 14%; House-Poor wins 9%. A second chart breaks each strategy's score into square footage, awards, and penalties."
-  caption="500 games, seven players. The headline is written from the results, not a fixed label."
+  caption="A seven-player run: 500 games. The headline is written from the results, so the verdict is the first thing you read."
 />
 
-This run flags real problems to fix. Tower wins 20% of games against a fair share of 14%. House-Poor builds the most square footage but finishes last, because its debt penalties wipe out the gain. Some cards are too strong: players who play Garage Sale, Friend on the HOA Board or Doorbell Camera Footage win about 21–22% of the time.
+The lab doesn’t just report who won. It shows where every strategy’s points come from, which cards win more than their share, whether lot position matters, and any single game drawn as a plat, so an odd result can be traced back to the houses that produced it.
 
 <Figure
   wide
@@ -72,10 +72,32 @@ This run flags real problems to fix. Tower wins 20% of games against a fair shar
   wide
   src="/work/cul-de-suck/balance-lab-sample-season.webp"
   alt="One simulated game drawn as a plat: seven lots with room blocks marked by type and story count, encroachment squares on the lot lines, and a score table."
-  caption="Any single game can be drawn as a plat, so a strange result can be traced back to the houses that produced it."
 />
 
-{/* JESSIE: what did you change in the rules because of the lab? One before/after (e.g. "Tower went from 20% to 15% after...") would make this section land. */}
+## Four changes, each tested before the next
+
+I changed one thing at a time, re-ran the lab, and read the result before touching anything else. These are the changes that made it into the rules, oldest first.
+
+1. **A cheaper fourth story, and awards that pay per piece.** At $7, a Height Permit was so expensive that no bot ever built a fourth story, so I cut it to $4. Making height reachable meant Tallest on the Block’s 8 points would make Tower too strong, so that dropped to 4. I also changed two all-or-nothing awards into steady ones: Seven and a Half Baths now pays +2 for every bath past your third, and Garage Mahal pays +2 for every garage bay past the second in your largest connected group. Garage & Bath finally got a reliable payoff for committing to its strategy, but Tower now ran hot, winning 25–30% of games.
+
+2. **Height Permit $4 to $5.** One dollar gave the tightest five-player spread yet: every strategy won between 18% and 23% of games.
+
+3. **Smaller height awards.** Tower collected the two height awards more reliably than anyone, and they were worth about 5–6 points a game to it. With final scores usually within about 9 points of each other, that was enough to decide games. I cut Nobody’s Getting a Sunset from 3 to 2 per neighbor blocked and Tallest on the Block from 4 to 2, and raised Grand Entrance from 4 to 6 to give Curb Appeal more to chase. Tower came down in seven-player games while five-player games stayed even. The Grand Entrance bump did almost nothing for Curb Appeal, so more points wasn’t the answer.
+
+4. **Make the code match the rulebook.** The real issue with Grand Entrance was that the simulation counted Columns anywhere on the house, while the rulebook says the two-story Portico needs Columns on the walls directly to its left and right. Once the code followed the rule, the bots learned to aim for it, and balance evened out in both five- and seven-player games.
+
+<Decision title="When scores are close, awards are where balance lives">
+
+Square footage makes up most of every score, but it’s similar across strategies. The gaps between first and last place are small enough that a few award points decide the game. So most of the tuning happened in the awards: how many points, and whether they pay all-or-nothing or a little per piece.
+
+</Decision>
+
+<Figure
+  wide
+  src="/work/cul-de-suck/balance-lab-5p-tuned.webp"
+  alt="Balance lab, five players over 500 games: Sprawler wins 23% against a fair share of 20%, Tower 22%, Balanced and Neighbor from Hell 19%, Garage and Bath 17%."
+  caption="Five players on the current rules. The lab’s verdict: fairly even, with the best strategy at 23% against a fair share of 20%."
+/>
 
 ## Making it physical
 
@@ -85,6 +107,7 @@ The room blocks are designed to stack, and I model and print them myself. The di
 
 ## What I’d do next
 
-- Tune the outliers the lab found, then re-run until every strategy sits near its fair share.
+- Give Curb Appeal a reason to exist beyond Grand Entrance, then re-run at every player count.
+- Look at the cards that still win more than their share.
 - Play test with people for the thing simulation can’t measure: whether it’s fun.
 - Print a full set of pieces.

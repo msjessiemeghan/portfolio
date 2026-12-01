@@ -289,6 +289,12 @@ independent:
           are tested by simulation before play tests.
         tags: [design-eng, systems, data-viz]
       - text: >-
+          Tuned the rules through four tested changes (permit costs,
+          per-piece awards, smaller height awards, and fixing the simulation
+          to match the rulebook). On the current rules every strategy wins
+          17–23% of five-player games against a fair share of 20%.
+        tags: [design-eng, product, data-viz]
+      - text: >-
           Modeling stackable room-block pieces to 3D print myself.
         tags: [brand]
 
