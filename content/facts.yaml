@@ -33,8 +33,9 @@ summaries:
     shipped GrowWise — UX, design system, Supabase backend, React/Capacitor
     front end, and a native Swift in-app-purchase plugin — to 250+ users on
     the App Store and Google Play. At Unity Environmental University I
-    architected a three-tier token system and migrated a React codebase onto
-    it. Twenty years in, from art direction to design systems, the through-line
+    proposed folding separate Salesforce portals into one portal for the whole
+    student lifecycle, then built the design system it never had, as token
+    files and components developers can use directly. Twenty years in, from art direction to design systems, the through-line
     is the same: the design and the implementation are one problem.
   product: >-
     Twenty years designing for complicated places: a regulated smart-inhaler
