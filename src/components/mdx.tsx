@@ -60,6 +60,31 @@ export function Phones({ shots, caption }: { shots: Shot[]; caption?: string }) 
   );
 }
 
+/** Two images side by side (stacked on small screens), e.g. before and after. */
+export function Pair({
+  left,
+  right,
+  caption,
+}: {
+  left: Shot;
+  right: Shot;
+  caption?: string;
+}) {
+  return (
+    <figure className="figure figure-wide pair">
+      <div className="pair-row">
+        {[left, right].map((s) => (
+          <div key={s.src}>
+            <img src={asset(s.src)} alt={s.alt} loading="lazy" decoding="async" />
+            {s.label && <span className="phone-label">{s.label}</span>}
+          </div>
+        ))}
+      </div>
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  );
+}
+
 /** A short silent loop, e.g. a loading animation. */
 export function Loop(props: { src: string; poster: string; caption?: string; alt: string }) {
   return (
@@ -70,4 +95,4 @@ export function Loop(props: { src: string; poster: string; caption?: string; alt
   );
 }
 
-export const mdxComponents = { Decision, Figure, Phones, Loop };
+export const mdxComponents = { Decision, Figure, Phones, Pair, Loop };

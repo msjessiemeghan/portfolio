@@ -546,3 +546,15 @@ a:hover {
   max-width: 17rem;
   border-radius: 22px;
 }
+
+.pair-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  align-items: start;
+}
+@media (max-width: 52rem) {
+  .pair-row {
+    grid-template-columns: 1fr;
+  }
+}

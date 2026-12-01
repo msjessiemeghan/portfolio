@@ -8,8 +8,6 @@ order: 2
 tags: [design systems, tokens, product strategy, Salesforce]
 ---
 
-{/* JESSIE: screens below should have the university logo obscured. Focus on process and the system, as agreed. */}
-
 When I joined Unity Environmental University’s Digital Experience team, I was the only designer, working with a small group of developers and Salesforce implementers. Most of the university’s students are working adults learning online, and their whole relationship with the school runs through its portals.
 
 Those portals were built in Salesforce Experience Builder as several separate sites. Each person was sorted into the one that matched their status, prospect, applicant or student, and moved to another when their status changed. Each portal had been built on its own, and it showed.
@@ -60,8 +58,6 @@ Then I migrated the prototype’s components. Using a table that mapped each har
 
 The values the table couldn’t map turned out to be the most useful output. They sorted into four groups: drift to collapse (three slightly different error reds), existing primitives with no semantic name yet, two genuinely new token families (success surfaces and financial-aid status chips), and a palette for personality and career badges that needed its own decision. That list became the roadmap for the rest of the system.
 
-{/* JESSIE: a before/after of one component, or a slice of the hex→token table, would land here beautifully. */}
-
 ## Components
 
 With the tokens settled, I specced and built the components in waves: atoms, then molecules like table rows, accordion rows, key-value rows and search, each as a bound Figma component set and in code.
@@ -77,6 +73,27 @@ My process changed over the course of this project. I started with a high-fideli
 Grayscale wireframe prototypes keep stakeholder reviews on what only they can answer: the flow, the interactions, the copy and content, and how the screens change for each student status and variable. Once those are agreed, the wireframe is the source of truth. When the design system works well, applying it takes no further stakeholder input at all, so the visual layer stops being a second round of review.
 
 </Decision>
+
+<Figure
+  wide
+  src="/work/unity/degree-progress-notes.webp"
+  alt="Grayscale wireframe of the Degree Progress screen: credit-from-other-learning bar, Transfer Evaluation and Credit for Prior Learning cards, and a design notes panel explaining the decisions and listing open questions for the Registrar."
+  caption="A wireframe screen with its design notes open. The notes record each decision and the open questions for the people who can answer them, right on the screen they affect."
+/>
+
+The prototype controls across the top of every screen switch the student’s situation (program, application, commencement, returning or current, items needing attention) so stakeholders can check every state of a screen without me producing a mockup for each one. The Student Portal file alone covers 20 screens; with the applicant-to-student and financial aid files, the wireframes run to more than a hundred.
+
+<Decision title="Hand developers a build map, not just screens">
+
+Each wireframe file ends with a build map written for the Salesforce developers: a decision tree for each flow, then a trigger table that says, for every event, what the student sees and what the system does. Field names the developers still need to supply are marked in place, and the table copies straight into tickets.
+
+</Decision>
+
+<Pair
+  caption="The build map for the bachelor’s-to-graduate flow: the decision tree, and the trigger table that pairs each front-end change with the back-end work behind it."
+  left={{ src: "/work/unity/build-map-tree.webp", alt: "Decision tree for the bachelor's-to-graduate flow, with screens, decisions, system steps and student steps marked differently.", label: "Decision tree" }}
+  right={{ src: "/work/unity/build-map-triggers.webp", alt: "Trigger table with columns for when, what the student sees, and what the system does, including reusing a Veriff identity result.", label: "Triggers" }}
+/>
 
 ## Out of Figma, into the repo
 
@@ -101,13 +118,38 @@ My 20-screen Student Portal wireframe already used a consistent set of class nam
 
 </Decision>
 
-The library now has 32 components and 5 page patterns, each with copy-ready HTML and CSS.
+<Pair
+  caption="The same Home screen and the same prototype state, before and after. Only the stylesheet changed: the layout, prototype controls and design notes carried over untouched."
+  left={{ src: "/work/unity/home-wireframe.webp", alt: "Grayscale wireframe of the student Home screen with prototype controls, an announcement, a Needs your attention list and a student profile sidebar.", label: "Wireframe" }}
+  right={{ src: "/work/unity/home-designed.webp", alt: "The same Home screen with the university's design system applied: green navigation, a tagged announcement callout, styled buttons and status chips.", label: "With the design system" }}
+/>
 
-{/* JESSIE: one screenshot of the published component page (logo hidden), or the same screen as wireframe and as branded screen side by side. */}
+The library now has 32 components and 5 page patterns, each with copy-ready HTML, the tokens it uses, and accessibility notes.
+
+<Figure
+  wide
+  src="/work/unity/ds-components.webp"
+  alt="Component page for Button: primary, secondary, link, call-to-action, danger and disabled buttons above their copy-ready HTML, with tabs for tokens and accessibility, and a From wireframes tag."
+  caption="Each component is tagged “From wireframes” or “Core”, with live examples and copy-ready code."
+/>
 
 ## A system for running design systems
 
-The library is one set of plain HTML and CSS components, and each organization’s tokens restyle it, like one set of recipes cooked from a different pantry at each place. Each organization gets its own page with foundations, components, page patterns, downloads, a changelog and an accessibility audit.
+The library is one set of plain HTML and CSS components, and each organization’s tokens restyle it, like one set of recipes cooked from a different pantry at each place. Each organization gets its own page with foundations, components, page patterns, designed screens, downloads, a changelog and an accessibility audit.
+
+<Figure
+  wide
+  src="/work/unity/ds-overview.webp"
+  alt="The university's design system page at version 0.7.2: 160 primitive, 69 theme and 100 component tokens, 32 components and 5 patterns, with cards for designed screens, components, downloads and accessibility checks, and audience and theme switchers."
+  caption="The published page. Audience and theme switch at the top; all 38 contrast checks pass in light and dark."
+/>
+
+<Figure
+  wide
+  src="/work/unity/ds-screens.webp"
+  alt="Screens and Downloads sections: three wireframe sets (Applicant to Student Portal, 41 screens; Financial Aid, 48; Student Portal, 20), each with designed and original-wireframe links; downloads for a zip, tokens.css, components.css, tokens.json, a Tailwind preset and audit.json."
+  caption="Every wireframe set opens as designed or as the original wireframe. Developers download tokens as CSS variables, JSON or a Tailwind preset."
+/>
 
 I run it through Claude Code, and the teams who use it only copy markup and download files. That shaped the rules:
 
@@ -120,6 +162,6 @@ I run it through Claude Code, and the teams who use it only copy markup and down
 
 A system for many organizations has only been tested once it holds a second one. I used my own: the tokens behind this portfolio. Adding them meant pulling Unity’s assumptions out of the shared code and adding support for named themes like Print and for variable display faces like Anybody. The portfolio’s tokens came through intact.
 
+{/* JESSIE: uncomment the heading below once you've written one honest paragraph for it. Governance came up early as a priority — maybe that's the story?
 ## What I’d do differently
-
-{/* JESSIE: one honest paragraph. Governance came up early as a priority — maybe that's the story? */}
+*/}

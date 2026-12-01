@@ -81,8 +81,10 @@ experience:
       - text: >-
           Moved the design system out of Figma into a token repository that
           serves multiple organizations: one shared HTML/CSS library (32
-          components, 5 page patterns) restyled by each org's tokens, with
-          pinned versioned releases, a changelog and an accessibility audit.
+          components, 5 page patterns) restyled by each org's tokens (for
+          Unity, 160 primitive, 69 theme and 100 component tokens), with
+          pinned versioned releases, a changelog and 38 contrast checks
+          passing in light and dark.
         tags: [systems, design-eng, leadership]
       - text: >-
           Audited the tokens (contrast as low as 1.91:1, conflicting duplicate
@@ -96,6 +98,13 @@ experience:
           student statuses, and the design system is applied afterward with no
           further stakeholder input.
         tags: [product, leadership, systems]
+      - text: >-
+          Wireframed 100+ screens across three interactive prototypes
+          (applicant-to-student, financial aid, student portal) with
+          prototype controls for every student state, inline design notes,
+          and a build map for Salesforce developers pairing each trigger with
+          what the student sees and what the system does.
+        tags: [product, systems, leadership, edu]
       - text: >-
           Made the Student Portal wireframes' class names the official
           component names, so a wireframe becomes a branded screen by swapping
