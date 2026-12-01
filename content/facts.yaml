@@ -91,6 +91,12 @@ experience:
           regression in any theme.
         tags: [systems, design-eng]
       - text: >-
+          Reworked my process around wireframe prototypes as the source of
+          truth: stakeholder reviews cover flow, interaction, copy, content and
+          student statuses, and the design system is applied afterward with no
+          further stakeholder input.
+        tags: [product, leadership, systems]
+      - text: >-
           Made the Student Portal wireframes' class names the official
           component names, so a wireframe becomes a branded screen by swapping
           its grayscale stylesheet for the org's tokens.
