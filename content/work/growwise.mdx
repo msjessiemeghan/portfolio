@@ -8,9 +8,24 @@ order: 1
 tags: [0-to-1, mobile, data modeling, design system]
 ---
 
-{/* JESSIE: replace this first paragraph with the real origin story in your own words. Keep it to three sentences. */}
+GrowWise started as a physical thing. I wanted to see at a glance which seeds hadn’t sprouted on time, how each vegetable was coming along, what each plant needed, and what was ready to harvest. So I designed and 3D printed a labeling system for my raised beds.
 
-GrowWise started as a physical thing: a 3D-printed labeling system for my own raised beds. The labels told me what was planted where. They couldn’t tell me what to do next, and that was the question I kept asking every week of the season.
+<Figure
+  src="/work/growwise/label-anatomy.webp"
+  alt="A 3D-printed garden label for a Creme Brulee shallot, annotated: label slot, growth type, botanical and culinary category, sunlight and water needs, planting density, a pegboard showing where it sits in the bed, and sliding timing markers for start indoors, direct sow and transplant."
+  caption="One label, one plant: what it is, what it needs, where it sits in the bed, and when to start, sow and transplant it."
+/>
+
+Each label holds swappable printed tokens: botanical family, culinary category, growth type, planting density, sun and water needs, a pin showing where the plant sits in the 8×4 bed, and colored markers on a month track for when to start indoors, direct sow and transplant.
+
+<Figure
+  wide
+  src="/work/growwise/labels-system.webp"
+  alt="The full printed set laid out on a table: dozens of density, water, sun and growth-type tokens, botanical and culinary category tokens, timing markers, and six finished labels for eggplant, raab, shallot, beets, tomato and beans."
+  caption="The whole system. Every token type is a field in a database, which is how it became an app."
+/>
+
+To fill in the labels, I built a database of plants and their growing data. Before long the database was doing more of the work than the labels were, and it made more sense as an app. The icons for density, sun, water and growth type in GrowWise come straight from these tokens.
 
 <Phones
   caption="The garden as beds, the same garden as a list of next steps, and the planting calendar for my zone."
@@ -47,6 +62,16 @@ That data-model decision is what makes the main view possible. Every square in a
 
 The catalog covers more than 300 species. I compiled sowing, transplant and harvest timing for them and loaded it as seed data, so the app can work out every date against each gardener’s own frost dates.
 
+## Finding the right seed
+
+My sister’s feedback pointed to two problems. She didn’t know plants by their botanical names, and once the catalog grew, browsing by botanical family wasn’t enough to narrow it down.
+
+<Decision title="Grow the seed box from a list into a set of filters">
+
+I added a plain search first. Then filters, then a timing filter, so you can see what you can plant right now instead of choosing something whose window has passed. The filters eventually grew into custom seed boxes you can switch between. A gardener who saves seed can keep a box of only their own saved seeds and plan next year’s garden from that.
+
+</Decision>
+
 ## Companions, at the moment of choosing
 
 Companion planting is the reason people garden in squares, but charts of good and bad neighbors are hard to use while you’re actually deciding what goes where.
@@ -64,15 +89,13 @@ Instead of a reference chart, the seed box filters itself. Pick the plants alrea
   ]}
 />
 
-## Location, not dropdowns
+## Working outside the US
 
-The first version asked people to pick their USDA zone from a dropdown. Plenty of gardeners don’t know their zone, and anyone outside the US doesn’t have one.
+The first version asked people to pick their USDA hardiness zone. Then a friend in the UK wanted to use it. The UK doesn’t use USDA zones, so none of the frost dates worked for them, and without frost dates the whole timing model falls apart.
 
-<Decision title="Ask for location once, on a tap, and derive the climate">
+<Decision title="Go back to square one on location, and derive the climate">
 
-I replaced the dropdown with a single “Use my location” button. The app stores coordinates and derives the climate from them. It never asks for location on page load, because a permission prompt with no context is the fastest way to get denied.
-
-For people outside the US, a Supabase Edge Function derives an equivalent zone and frost dates from historical weather data for any coordinates.
+Instead of patching in another country’s system, I started over. The app now asks for location once, on a tap (“Use my location”), never on page load, since a permission prompt with no context is the fastest way to get denied. From the coordinates, a Supabase Edge Function maps latitude and other local climate data onto an equivalent USDA zone and works out frost dates from historical weather. Everything downstream (the calendar, the next steps, the “Sow now” filter) works unchanged, anywhere.
 
 </Decision>
 
@@ -80,10 +103,11 @@ For people outside the US, a Supabase Edge Function derives an equivalent zone a
 
 A garden doesn’t end; it rolls into next year. The season summary counts what finished, what died and what’s still going, lists the seeds saved for next year, and lets perennials restart without being re-entered.
 
-<Figure
-  src="/work/growwise/season-summary.webp"
-  alt="Season summary: 7 completed plantings, 34 died, 152 still active; seeds saved; a perennial marigold ready to restart; harvest dates."
+<Phones
   caption="The season summary, from my own garden this year."
+  shots={[
+    { src: "/work/growwise/season-summary.webp", alt: "Season summary: 7 completed plantings, 34 died, 152 still active; seeds saved; a perennial marigold ready to restart; harvest dates.", label: "Season summary" },
+  ]}
 />
 
 ## Building it
@@ -101,9 +125,7 @@ The plant illustrations started as my own watercolors. I used them as the style 
 
 ## What happened
 
-GrowWise is live on both stores with 250+ users and paying subscribers.
-
-{/* JESSIE: add the one or two things you changed because of real users' feedback. Ashby asks specifically for "iterated through user feedback". */}
+GrowWise is live on both stores with 250+ users and paying subscribers. Two of its biggest changes came from people using it: international climate support, which started with a friend in the UK, and the seed box’s search, filters, timing and saved boxes, which started with my sister.
 
 ## What I’d do next
 

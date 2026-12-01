@@ -246,10 +246,21 @@ independent:
           do next for every plant (sow indoors, sow outdoors, transplant).
         tags: [design-eng, product]
       - text: >-
-          Replaced the zone dropdown with location capture, and scoped a
-          Supabase Edge Function that derives climate zones and frost dates from
-          historical weather data, so the app works outside the USDA zone system.
+          When a UK user couldn't use the USDA zone system, rebuilt location
+          from scratch: one-tap location capture, and a Supabase Edge Function
+          that maps latitude and local climate data onto an equivalent zone and
+          frost dates, so timing works for international users.
         tags: [design-eng, product]
+      - text: >-
+          Turned user feedback on a growing catalog into search, filters, a
+          "plant right now" timing filter, and custom saved seed boxes, so
+          gardeners can plan from only the seeds they saved themselves.
+        tags: [product]
+      - text: >-
+          Started as a 3D-printed garden labeling system with swappable tokens
+          for plant family, needs, bed position and timing; the plant database
+          behind it became the app.
+        tags: [0-to-1, product, brand]
       - text: >-
           Art-directed and animated the plant-lifecycle loading sequence:
           frames composed in Photoshop with AI assistance, animated in After
