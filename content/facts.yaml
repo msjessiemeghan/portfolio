@@ -118,6 +118,15 @@ experience:
           accepted and built.
         tags: [product, leadership, edu]
       - text: >-
+          The unified portal ended confusion for students and advisors about
+          which portal to use for what.
+        tags: [product, edu]
+      - text: >-
+          Deliver designs as working front-end code that developers only
+          connect to Salesforce data; by my estimate about 95% of the product
+          build, from concept through design and development.
+        tags: [design-eng, product, leadership]
+      - text: >-
           Proposed moving the portal out of Experience Builder, with Salesforce
           as the data layer only, to embed services like Veriff, take full
           control of the experience and open a path to a native app; brought

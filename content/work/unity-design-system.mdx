@@ -22,6 +22,8 @@ The proposal was accepted, and we built it. Application-to-enrollment steps beca
 
 </Decision>
 
+The confusion went away with it. Students and advisors no longer had to work out which portal they needed to be in for what.
+
 That was the moment the design system became urgent, because there wasn’t one. Separate portals could get away with separate styles. One portal that changes with every student couldn’t.
 
 ## Out of Experience Builder
@@ -62,8 +64,6 @@ The values the table couldn’t map turned out to be the most useful output. The
 
 With the tokens settled, I specced and built the components in waves: atoms, then molecules like table rows, accordion rows, key-value rows and search, each as a bound Figma component set and in code.
 
-{/* JESSIE: what changed for students or staff once the unified portal shipped? Even one concrete observation helps. */}
-
 ## Wireframes as the source of truth
 
 My process changed over the course of this project. I started with a high-fidelity working prototype; now I start with wireframe prototypes, because they’ve worked far better for collaborating with stakeholders.
@@ -88,6 +88,8 @@ The prototype controls across the top of every screen switch the student’s sit
 Each wireframe file ends with a build map written for the Salesforce developers: a decision tree for each flow, then a trigger table that says, for every event, what the student sees and what the system does. Field names the developers still need to supply are marked in place, and the table copies straight into tickets.
 
 </Decision>
+
+From concept through design to code, what I hand the developers only needs to be connected to the data. By my estimate, my deliverables are about 95% of the product build.
 
 <Pair
   caption="The build map for the bachelor’s-to-graduate flow: the decision tree, and the trigger table that pairs each front-end change with the back-end work behind it."
@@ -161,7 +163,3 @@ I run it through Claude Code, and the teams who use it only copy markup and down
 ## Does it generalize?
 
 A system for many organizations has only been tested once it holds a second one. I used my own: the tokens behind this portfolio. Adding them meant pulling Unity’s assumptions out of the shared code and adding support for named themes like Print and for variable display faces like Anybody. The portfolio’s tokens came through intact.
-
-{/* JESSIE: uncomment the heading below once you've written one honest paragraph for it. Governance came up early as a priority — maybe that's the story?
-## What I’d do differently
-*/}
