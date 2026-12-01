@@ -77,6 +77,23 @@ experience:
           key-value rows, search).
         tags: [systems, design-eng]
       - text: >-
+          Moved the design system out of Figma into a token repository that
+          serves multiple organizations: one shared HTML/CSS library (32
+          components, 5 page patterns) restyled by each org's tokens, with
+          pinned versioned releases, a changelog and an accessibility audit.
+        tags: [systems, design-eng, leadership]
+      - text: >-
+          Audited the tokens (contrast as low as 1.91:1, conflicting duplicate
+          variables, off-palette colors, hand-typed values), built the fixes
+          into the token source, and set the build to fail on any contrast
+          regression in any theme.
+        tags: [systems, design-eng]
+      - text: >-
+          Made the Student Portal wireframes' class names the official
+          component names, so a wireframe becomes a branded screen by swapping
+          its grayscale stylesheet for the org's tokens.
+        tags: [design-eng, systems]
+      - text: >-
           Helped lead the decision to fold the Applicant Portal into a single
           stage-aware Student Portal, and designed the guided, step-by-step
           matriculation flow that replaces the separate portal.

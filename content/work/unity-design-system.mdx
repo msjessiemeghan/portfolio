@@ -46,7 +46,7 @@ The values the table couldn’t map turned out to be the most useful output. The
 
 ## Components
 
-With the tokens settled, I specced and built the components in waves: atoms, then molecules like table rows, accordion rows, key-value rows and search, each as a bound Figma component set and in code. About 35 of the 43 core components are done. The remaining ones are page-level assemblies of parts that already exist.
+With the tokens settled, I specced and built the components in waves: atoms, then molecules like table rows, accordion rows, key-value rows and search, each as a bound Figma component set and in code.
 
 ## One portal instead of three
 
@@ -55,6 +55,48 @@ The system made a bigger decision possible. I helped make the case for folding t
 With director-level buy-in, the team adopted the design system as the standard, committed to one portal, and started moving off Salesforce Experience Cloud to an in-house Next.js and React stack, with the token contract as the bridge between Figma and code.
 
 {/* JESSIE: what changed for students or staff once modules shipped? Even one concrete observation helps. */}
+
+## Out of Figma, into the repo
+
+An accessibility audit of the tokens turned up problems that a Figma file had let accumulate:
+
+- Contrast failures: category tags as low as 1.91:1, unreadable placeholder text, and input borders you couldn’t see.
+- Conflicting duplicates: two variables named surface/muted with different values.
+- Stray colors: an indigo and a violet that weren’t in the palette.
+- Unlinked values: hex values typed in by hand instead of pointing at the palette.
+
+<Decision title="Make the token files the source of truth">
+
+My first instinct was to fix these in Figma. But by then Figma wasn’t where the work happened anymore; the code was. So I moved the source of truth into plain token files in a repository, built every audit fix into them, and checked that the conversion produced exactly the same values before changing anything.
+
+</Decision>
+
+## The wireframes became the component library
+
+<Decision title="Name components after what the wireframes already called them">
+
+My 20-screen Student Portal wireframe already used a consistent set of class names, like `btn--pri`, `callout warn` and `chip you`. Rather than invent new names, I made those the official component names. Turning a wireframe into a branded screen is now a matter of swapping its grayscale stylesheet for the organization’s tokens: the layout, the prototype controls and the design notes stay intact. The grayscale styles became a wireframe kit for the next set of wireframes.
+
+</Decision>
+
+The library now has 32 components and 5 page patterns, each with copy-ready HTML and CSS.
+
+{/* JESSIE: one screenshot of the published component page (logo hidden), or the same screen as wireframe and as branded screen side by side. */}
+
+## A system for running design systems
+
+The library is one set of plain HTML and CSS components, and each organization’s tokens restyle it, like one set of recipes cooked from a different pantry at each place. Each organization gets its own page with foundations, components, page patterns, downloads, a changelog and an accessibility audit.
+
+I run it through Claude Code, and the teams who use it only copy markup and download files. That shaped the rules:
+
+- **A rule file every session follows.** Published class and token names count as a public API, and changelog entries are written for the teams reading them, not for me.
+- **Builds that refuse bad changes.** The build stops on a broken token reference and checks contrast in every theme, and a GitHub check runs it on every push.
+- **Versions you can pin.** Each release is frozen at links that never change, so a team can upgrade when it’s ready.
+- **Deprecate, don’t break.** When Applicant and Student merged into one audience, the old names kept working and the changelog told teams what to switch to.
+
+## Does it generalize?
+
+A system for many organizations has only been tested once it holds a second one. I used my own: the tokens behind this portfolio. Adding them meant pulling Unity’s assumptions out of the shared code and adding support for named themes like Print and for variable display faces like Anybody. The portfolio’s tokens came through intact.
 
 ## What I’d do differently
 
