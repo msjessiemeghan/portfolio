@@ -1,44 +1,62 @@
 ---
 title: A design system for a university’s portals
-summary: As the only designer, I built the token system and component library that unified a university’s Student, Applicant and Prospect portals, then helped move them to one codebase.
+summary: As the only designer, I proposed folding a university’s separate Salesforce portals into one portal for the whole student lifecycle, then moving it off Experience Builder, and built the design system it never had.
 role: Sole designer, Digital Experience team
 year: 2024–present
 status: In production, rolling out module by module
 order: 2
-tags: [design systems, tokens, React, governance]
+tags: [design systems, tokens, product strategy, Salesforce]
 ---
 
 {/* JESSIE: screens below should have the university logo obscured. Focus on process and the system, as agreed. */}
 
-When I joined Unity Environmental University’s Digital Experience team, I was the only designer, working with a small group of developers and Salesforce implementers. The university had three portals for three kinds of people: prospects thinking about applying, applicants in the middle of it, and enrolled students. Most of those students are working adults learning online.
+When I joined Unity Environmental University’s Digital Experience team, I was the only designer, working with a small group of developers and Salesforce implementers. Most of the university’s students are working adults learning online, and their whole relationship with the school runs through its portals.
 
-The portals had been built separately and looked it.
+Those portals were built in Salesforce Experience Builder as several separate sites. Each person was sorted into the one that matched their status, prospect, applicant or student, and moved to another when their status changed. Each portal had been built on its own, and it showed.
 
-## What I found
+## One portal for the whole student lifecycle
 
-I audited the Student Portal codebase first. It was a React app built with shadcn and Tailwind, and it had two color systems at once. The theme file held a full set of tokens, but they were stock defaults that no component used. The components hardcoded hex values inline instead, hundreds of times over.
+<Decision title="Stop sorting people into portals; tailor one portal to each person">
 
-So the work wasn’t inventing a system from scratch. It was finding the one that already existed in the hardcoded values, naming it, and getting the code to use it.
+I proposed replacing the separate portals with one. Everyone lands in the same place, and what they see is tailored to where they are: which application steps they’ve finished, the financial aid they need, their progress toward a degree, how close they are to graduating. Instead of handing people from one portal to the next, the portal owns the whole student lifecycle.
+
+The proposal was accepted, and we built it. Application-to-enrollment steps became a guided, step-by-step mode inside the portal rather than a separate site.
+
+</Decision>
+
+That was the moment the design system became urgent, because there wasn’t one. Separate portals could get away with separate styles. One portal that changes with every student couldn’t.
+
+## Out of Experience Builder
+
+<Decision title="Keep Salesforce for the data, and build the experience ourselves">
+
+My next proposal was to pull the portal out of Experience Builder altogether, using Salesforce only as the data layer. That would let us embed services like Veriff for identity verification and other APIs, give us complete control over the look and feel, and build in a way that could eventually become an app.
+
+I was heavily involved in making that happen. I was the only person on the team who had built and released apps in the App Store and Google Play, and the move gave me the chance to build the design system properly, as something developers could implement directly.
+
+</Decision>
 
 ## Three tiers, two dimensions
 
-<Decision title="Keep portal and theme as separate dimensions">
+<Decision title="Keep audience and theme as separate dimensions">
 
-I built the tokens in Figma Variables in three tiers: primitives, then semantic roles, then component tokens. The portals needed to diverge in places, and there was also a light and dark theme to plan for.
+I started the tokens in Figma Variables in three tiers: primitives, then semantic roles, then component tokens. Prospects and enrolled students needed the experience to differ in places, and there was a light and dark theme to plan for.
 
-Putting portal and theme in one collection would mean a mode for every combination, multiplying with each new portal. I put them in separate collections instead, so a portal choice and a theme choice compose. Adding a portal adds one mode, not two.
+Putting audience and theme in one collection would mean a mode for every combination, multiplying with each new audience. I kept them in separate collections, so an audience choice and a theme choice compose. Adding an audience adds one mode, not two.
 
 </Decision>
 
-## Getting the code to use it
+## Proving it in a working prototype
+
+I built the new portal’s working prototype in Figma Make, which generates a React app. Its theme files held a full set of stock tokens that no component used; the components hardcoded hex values instead, hundreds of times over.
 
 <Decision title="Override the theme instead of fighting it">
 
-The app regenerated its stock theme files whenever it re-synced with its component source, which would wipe out any edits. Rather than editing those files, I wrote a token contract: one CSS file that maps the stock variable names onto the university’s values and adds the semantic tokens. It’s imported last, so it wins, and it survives every re-sync.
+Figma Make regenerated those theme files whenever it re-synced, wiping out any edits. So rather than editing them, I wrote a token contract: one CSS file that maps the stock variable names onto the university’s values and adds the semantic tokens. It’s imported last, so it wins, and it survives every re-sync.
 
 </Decision>
 
-Then I migrated the components. Using a table that mapped each hardcoded hex value to its token, I ran a batch replacement: about 2,262 substitutions across 42 files.
+Then I migrated the prototype’s components. Using a table that mapped each hardcoded hex value to its token, I ran a batch replacement: about 2,262 substitutions across 42 files.
 
 The values the table couldn’t map turned out to be the most useful output. They sorted into four groups: drift to collapse (three slightly different error reds), existing primitives with no semantic name yet, two genuinely new token families (success surfaces and financial-aid status chips), and a palette for personality and career badges that needed its own decision. That list became the roadmap for the rest of the system.
 
@@ -48,13 +66,7 @@ The values the table couldn’t map turned out to be the most useful output. The
 
 With the tokens settled, I specced and built the components in waves: atoms, then molecules like table rows, accordion rows, key-value rows and search, each as a bound Figma component set and in code.
 
-## One portal instead of three
-
-The system made a bigger decision possible. I helped make the case for folding the Applicant Portal into a single, stage-aware Student Portal. Applicants see the parts that fit where they are in the process; enrolled students see everything. The separate matriculation steps became a guided, step-by-step mode inside the portal.
-
-With director-level buy-in, the team adopted the design system as the standard, committed to one portal, and started moving off Salesforce Experience Cloud to an in-house Next.js and React stack, with the token contract as the bridge between Figma and code.
-
-{/* JESSIE: what changed for students or staff once modules shipped? Even one concrete observation helps. */}
+{/* JESSIE: what changed for students or staff once the unified portal shipped? Even one concrete observation helps. */}
 
 ## Out of Figma, into the repo
 

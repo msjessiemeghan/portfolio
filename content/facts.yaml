@@ -67,9 +67,10 @@ experience:
         tags: [systems, design-eng]
       - text: >-
           Wrote a token-contract override that sits on top of the stock
-          shadcn/Tailwind theme and survives re-syncs, then migrated the React
-          codebase onto it: ~2,262 hardcoded-hex substitutions across 42 files,
-          with the leftover list becoming the roadmap for missing tokens.
+          shadcn/Tailwind theme in the portal's Figma Make prototype and
+          survives re-syncs, then migrated the prototype onto it: ~2,262
+          hardcoded-hex substitutions across 42 files, with the leftover list
+          becoming the roadmap for missing tokens.
         tags: [design-eng, systems]
       - text: >-
           Specced and built ~35 of 43 core components as bound Figma component
@@ -94,15 +95,22 @@ experience:
           its grayscale stylesheet for the org's tokens.
         tags: [design-eng, systems]
       - text: >-
-          Helped lead the decision to fold the Applicant Portal into a single
-          stage-aware Student Portal, and designed the guided, step-by-step
-          matriculation flow that replaces the separate portal.
-        tags: [product, edu]
+          Proposed replacing the university's separate Salesforce Experience
+          Builder portals with one portal that owns the whole student
+          lifecycle, tailored to each student's application steps, financial
+          aid, degree progress and time to graduation; the proposal was
+          accepted and built.
+        tags: [product, leadership, edu]
       - text: >-
-          Got director-level buy-in for three platform decisions: adopt the
-          design system as the standard, move to one portal, and move off
-          Salesforce Experience Cloud to an in-house Next.js/React stack.
-        tags: [leadership, product]
+          Proposed moving the portal out of Experience Builder, with Salesforce
+          as the data layer only, to embed services like Veriff, take full
+          control of the experience and open a path to a native app; brought
+          the team's only app-store release experience to the move.
+        tags: [product, leadership, design-eng]
+      - text: >-
+          Designed the guided, step-by-step application-to-enrollment mode
+          inside the unified portal.
+        tags: [product, edu]
       - text: >-
           Redesigned the admissions application from 18 static steps into a
           seven-stage conditional flow (including review) that only asks
