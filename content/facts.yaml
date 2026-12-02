@@ -150,9 +150,11 @@ experience:
           for the Prospect Portal.
         tags: [design-eng, edu, 0-to-1]
       - text: >-
-          Built a Wireframe Review Builder: enter the stakeholders, the
-          screens, and the meeting's goal, and it predicts likely questions and
-          generates the review deck, with an agenda and a timer.
+          Built a Wireframe Review Builder that runs design reviews end to end:
+          it pulls decisions and open questions from the wireframes' design
+          notes, builds a timed agenda, room map and deck for each audience,
+          captures decisions live, and turns them into a follow-up summary and
+          sourced design notes.
         tags: [design-eng, ai, leadership]
       - text: >-
           Experience design lead on Una Careers, an AI career platform: four

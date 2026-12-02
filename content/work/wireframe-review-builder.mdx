@@ -1,23 +1,78 @@
 ---
 title: Wireframe Review Builder
-summary: A tool I built to make my own design reviews better. It predicts stakeholders’ questions and generates the review deck.
+summary: A tool I built to run design reviews from planning to follow-up. It turns the decisions in my wireframes into a timed meeting, a deck, and a summary that feeds back into the design notes.
 role: Designer and builder
 year: 2026
 status: In use for every review
 order: 7
-tags: [tooling, AI, presentations]
+tags: [tooling, stakeholder alignment, presentations]
 ---
 
 Presenting has never been my strongest skill. Wireframing is. So I built a tool that uses one to cover the other.
 
-## How it works
+My wireframes already hold most of what a review needs: every screen carries design notes recording each decision, where it came from, and the questions still open. What was missing was the meeting around them. Which few decisions matter to this room, how to pitch them to each person, how to keep thirty minutes on track, and how to make sure what the room decides actually gets back into the design.
 
-I enter the stakeholders and their roles, the screens I’m showing, and what the meeting needs to decide. The tool predicts the questions and concerns each stakeholder is likely to raise, then generates the deck: an agenda, a short primer on how to read wireframes for people who don’t, the meeting’s goals, the design decisions up for review, open questions, and a timer to keep it on track.
+The tool follows a review through four stages: plan, prepare, present and follow up.
 
-{/* JESSIE: add a screenshot of the input form and one generated slide. */}
+## Plan
 
-## Why it matters
+<Decision title="Plan the meeting around decisions, not screens">
 
-Most of the friction in a review is people reacting to the wrong thing: the placeholder copy, the gray boxes, a decision that was already made. Telling the room up front how to read the work, and which decisions are actually open, keeps the conversation on the decisions that matter.
+A review fails when the room gives feedback on everything and decides nothing. So planning starts with what I need from the room, phrased as decisions or answers, and the meeting type (first look, proposal, decision meeting or working session), which changes the advice on how to run it.
+
+Then I pick the screens, and the tool pulls each screen’s decisions and open questions straight from its design notes, with their sources. I star the few that matter most (it recommends five or fewer) and write each as it should read on a slide, with the question I’m putting to the room.
+
+</Decision>
+
+<Figure
+  src="/work/wireframe-review-builder/plan.webp"
+  alt="Plan screen: session details and meeting type, who's in the room with a role for each person, a why-this-matters slide (problem, who it affects, cost of doing nothing, what success looks like), what we need from the room, and screens with their decisions pulled from the wireframe's design notes, starred and sourced."
+  caption="Planning a decision meeting. Names are blurred. Each decision comes from the wireframe’s design notes with its source; starring it puts it in the deck."
+/>
+
+Each person in the room gets a role, such as decider or advocate, and the area of open questions they can answer. Role changes how the tool tells me to pitch to them.
+
+## Prepare
+
+Everything in preparation is built from the plan: a timed agenda that gives each headline decision its share of the meeting, a room map with how to pitch to each person, a prep checklist from a week before to the day after, and the questions this room is most likely to ask, to rehearse a one-sentence answer for each.
+
+<Figure
+  src="/work/wireframe-review-builder/prepare.webp"
+  alt="Prepare screen: a readiness warning about questions for people not in the room, a 30-minute agenda with times and headline decisions per section, a room map with pitching advice for the decider and the advocate, a prep timeline checklist, and questions to rehearse."
+  caption="The readiness check catches open questions owned by people who won’t be in the room, so they can be sent ahead instead of stalling the meeting."
+/>
+
+## Present
+
+<Decision title="Keep the live wireframe one click away">
+
+The deck is generated from the plan: title, what we need, agenda, why this matters, an optional slide on how to read a wireframe for people who haven’t before, a section per flow, a slide per headline decision, the gaps only this room can fill, and the decisions and next steps. Each decision slide opens the live wireframe, so the room can click through the real flow instead of trusting a screenshot.
+
+</Decision>
+
+<Figure
+  wide
+  src="/work/wireframe-review-builder/present.webp"
+  alt="Present screen: seventeen generated slides from Title through Decisions and next steps, with start presentation and speaker window buttons."
+  caption="A 17-slide deck for a 30-minute decision meeting, built from the plan."
+/>
+
+While presenting, one key shows speaker notes (every design note for the screen on the slide), and another captures a decision or question the moment it’s said, without leaving the deck.
+
+## Follow up
+
+<Decision title="Close the loop back into the design notes">
+
+Whatever was captured in the room becomes two things: a summary to send within a day, and design notes to paste back into the wireframes, citing the review as their source. The notes they replace get marked as superseded with the date, so the wireframes stay the record of what was decided and why.
+
+</Decision>
+
+<Figure
+  wide
+  src="/work/wireframe-review-builder/follow-up.webp"
+  alt="Follow up screen: captured items, a ready-to-send summary email linking the wireframes, design notes to paste back that cite the review, and options to save or share the session as a file."
+/>
+
+Sessions are saved in the browser, and can be exported as a file to hand to a colleague or added to the repository so they load for everyone.
 
 The source is on [GitHub](https://github.com/msjessiemeghan/presentations).
