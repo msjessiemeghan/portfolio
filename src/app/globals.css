@@ -3,7 +3,7 @@
    reads them. */
 
 :root {
-  --font-display: "Anybody Variable", "Arial Narrow", sans-serif;
+  --font-display: "Alfa Slab One", "Rockwell", Georgia, serif;
   --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
 
   /* Type scale: 1.25 ratio from an 18px base. */
@@ -76,10 +76,10 @@ a:hover {
 
 .display {
   font-family: var(--font-display);
-  font-variation-settings: "wdth" var(--display-wdth), "wght" var(--display-wght);
-  transition: font-variation-settings 700ms var(--ease);
-  line-height: 0.9;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  letter-spacing: var(--display-tracking);
+  transition: letter-spacing 600ms var(--ease);
+  line-height: 0.95;
 }
 
 /* ---------- Header / footer ---------- */
@@ -92,7 +92,7 @@ a:hover {
 }
 .wordmark {
   font-family: var(--font-display);
-  font-variation-settings: "wdth" 150, "wght" 900;
+  font-weight: 400;
   font-size: var(--step-2);
   text-decoration: none;
   line-height: 1;
@@ -154,7 +154,7 @@ a:hover {
 .hero-lede {
   margin: 0 0 var(--space-2);
   font-family: var(--font-display);
-  font-variation-settings: "wdth" 100, "wght" 700;
+  font-weight: 400;
   font-size: var(--step-3);
   line-height: 1.1;
   max-width: 18ch;
@@ -254,15 +254,14 @@ a:hover {
 }
 .work-title {
   font-family: var(--font-display);
-  font-variation-settings: "wdth" 100, "wght" 750;
+  font-weight: 400;
   font-size: var(--step-2);
   line-height: 1.05;
   margin: 0;
-  transition: font-variation-settings 300ms var(--ease);
+  transition: color 200ms var(--ease);
 }
 .work-link:hover .work-title,
 .work-link:focus-visible .work-title {
-  font-variation-settings: "wdth" 130, "wght" 850;
   color: var(--accent);
 }
 .work-link:hover {
@@ -324,7 +323,7 @@ a:hover {
 }
 .prose h2 {
   font-family: var(--font-display);
-  font-variation-settings: "wdth" 100, "wght" 800;
+  font-weight: 400;
   font-size: var(--step-3);
   line-height: 1.1;
   margin: var(--space-5) 0 var(--space-2);
@@ -363,7 +362,7 @@ a:hover {
 .next-case {
   margin-top: var(--space-5);
   font-family: var(--font-display);
-  font-variation-settings: "wdth" 100, "wght" 750;
+  font-weight: 400;
   font-size: var(--step-2);
 }
 
@@ -388,7 +387,7 @@ a:hover {
 }
 .resume h2 {
   font-family: var(--font-display);
-  font-variation-settings: "wdth" 100, "wght" 800;
+  font-weight: 400;
   font-size: var(--step-2);
   border-top: 2px solid var(--ink);
   padding-top: var(--space-2);
@@ -557,4 +556,34 @@ a:hover {
   .pair-row {
     grid-template-columns: 1fr;
   }
+}
+
+.aside {
+  border-style: dashed;
+}
+.prose blockquote {
+  margin: var(--space-4) 0;
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--bloom);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 1.25;
+}
+.prose blockquote p {
+  margin: 0;
+}
+.prose table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--step--1);
+  margin: var(--space-3) 0;
+}
+.prose th,
+.prose td {
+  text-align: left;
+  padding: 0.45rem 0.75rem 0.45rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.prose th {
+  border-bottom: 2px solid var(--ink);
 }

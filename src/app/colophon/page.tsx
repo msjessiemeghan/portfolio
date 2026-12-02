@@ -64,10 +64,10 @@ export default function Colophon() {
             ))}
             <tr>
               <th scope="row">display</th>
-              <td>Anybody width and weight axes</td>
+              <td>Alfa Slab One tracking</td>
               {themeNames.map((n) => (
                 <td key={n}>
-                  {themes[n].display.width} / {themes[n].display.weight}
+                  {themes[n].display.tracking}
                 </td>
               ))}
             </tr>
@@ -77,9 +77,7 @@ export default function Colophon() {
       <div className="prose">
         <h2>Type</h2>
         <p>
-          Display type is Anybody, a variable face with a width axis running from 50 to 150. Each
-          theme sets its own width and weight, so the same headline can be a condensed magazine
-          deck or a wide poster. Body text is Atkinson Hyperlegible, designed by the Braille
+          Headings are set in Alfa Slab One, the slab face from my earlier portfolio, carried into this design system as its one display face. It has a single weight, so each theme adjusts its tracking instead: tighter for Print, looser for Night. Body text is Atkinson Hyperlegible, designed by the Braille
           Institute for low-vision readers.
         </p>
         <h2>One fact file</h2>

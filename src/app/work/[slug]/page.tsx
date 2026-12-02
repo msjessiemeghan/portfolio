@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
+import remarkGfm from "remark-gfm";
 import { getAllWork, getWork } from "@/lib/work";
 import { mdxComponents } from "@/components/mdx";
 
@@ -55,7 +56,7 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
       </header>
       <div className="prose">
         {/* Case studies are first-party files, so JS expressions (e.g. arrays of screenshots) are allowed; dangerous JS stays blocked. */}
-        <MDXRemote source={w.body} components={mdxComponents} options={{ blockJS: false, blockDangerousJS: true }} />
+        <MDXRemote source={w.body} components={mdxComponents} options={{ blockJS: false, blockDangerousJS: true, mdxOptions: { remarkPlugins: [remarkGfm] } }} />
         {next && next.slug !== slug && (
           <p className="next-case">
             Next: <Link href={`/work/${next.slug}/`}>{next.title}</Link>

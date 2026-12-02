@@ -17,6 +17,16 @@ export function Decision({ title, children }: { title: string; children: ReactNo
   );
 }
 
+/** A labeled side note: context, an insight, a principle. Not a decision. */
+export function Aside({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <aside className="decision aside" aria-label={title}>
+      <p className="decision-title">{title}</p>
+      {children}
+    </aside>
+  );
+}
+
 /** One image with a caption. `wide` lets it run past the text column. */
 export function Figure({
   src,
@@ -95,4 +105,4 @@ export function Loop(props: { src: string; poster: string; caption?: string; alt
   );
 }
 
-export const mdxComponents = { Decision, Figure, Phones, Pair, Loop };
+export const mdxComponents = { Decision, Aside, Figure, Phones, Pair, Loop };

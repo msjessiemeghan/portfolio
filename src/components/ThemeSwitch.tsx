@@ -72,7 +72,7 @@ export function ThemeSwitch() {
         <div>
           <dt>display</dt>
           <dd>
-            width {display.width}, weight {display.weight}
+            Alfa Slab One, tracking {display.tracking}
           </dd>
         </div>
       </dl>

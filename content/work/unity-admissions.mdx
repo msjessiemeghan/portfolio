@@ -1,10 +1,166 @@
 ---
 title: Admissions application
-summary: Turning an 18-step static form into a conditional flow that only asks applicants what applies to them.
+summary: Turning an 18-step static application into a seven-stage conditional flow that only asks applicants what applies to them. Live since November 2026.
 role: Sole designer
-year: 2025
-status: In progress
+year: 2026
+status: Live since November 17, 2026
 order: 4
-tags: [forms, conditional logic, higher ed]
-external: https://msjessiemeghan.github.io/ux-design/case-study-unity-admissions.html
+tags: [forms, conditional logic, Salesforce, launch data]
 ---
+
+Redesigning Unity Environmental University's admissions application from a static, one-size-fits-all form into a dynamic, intelligent flow that only asks what it actually needs to know.
+
+## A form that failed the people trying to use it
+The existing Unity admissions application was a static, linear sequence of 18 steps, the same 18 steps for every applicant, regardless of who they were or what program they were pursuing. A recent high school graduate saw the same fields as a returning adult learner. A transfer student with 60 credit hours was asked questions only relevant to first-time applicants. A prospective student with no military background was prompted to enter military affiliation details.
+
+The problems weren't isolated; in fact, they compounded each other. Technical glitches with autofill or predictive text fields caused errors mid-form. Questions that were only relevant to some users but not others created confusion about whether the user was in the right place. The sheer visible length of the application created a psychological barrier before users had even begun.
+
+> "The complexity wasn't in the questions. It was in showing all of them to everyone."
+
+### Before
+
+- 18 static steps shown to every applicant
+- Irrelevant fields appearing for all user types
+- Type-ahead fields causing technical glitches mid-form
+- Overcrowded dropdowns increasing cognitive load
+- Full length of application visible upfront — daunting
+- Admissions staff receiving incomplete or incorrect data
+- Higher risk of users abandoning the form early
+
+### After
+
+- Dynamic flow — only relevant steps shown per user
+- Conditional logic filters fields by applicant profile
+- Simplified dropdowns reduce input errors
+- Early questions filter out irrelevant later questions
+- Progress is chunked — 7 named stages, not 18 raw steps
+- Cleaner data reaching admissions staff
+- Live since November 17, 2026
+
+- **18** Static steps in original form
+- **7** Named stages in new design
+- **3** Compounding failure modes addressed
+
+## Auditing the form. Interviewing the people who lived with it
+The redesign started in two places simultaneously: inside the existing form, and in conversation with the recruitment staff who processed its output every day.
+
+The form audit mapped every field, every step, and every condition, or lack thereof. Most fields had no logic attached to them at all. They appeared for every user because no one had ever modeled the decision tree underneath the application. The form wasn't badly designed, it was just never designed as a flow, as it was assembled as a list.
+
+<Aside title="Key Discovery">
+
+The new student recruitment staff interviews revealed something the form audit alone couldn't: the fields that were causing the most data quality problems downstream were the same fields that appeared to users who had no reason to fill them out. The form was generating noise that staff then had to manually correct. The UX failure was creating an operational failure.
+
+</Aside>
+
+The stakeholder interviews also surfaced a priority ordering that wasn't visible in the original form. Some fields, like program intent, contact information, basic identity, were needed early to route applicants correctly. Others like academic history details, and military background, only mattered for specific applicant types and could be gated behind prior answers or dynamically present reworded questions more specific to that users situation or history.
+
+That ordering became the architecture of the new flow.
+
+1. **Form audit.** Mapped all existing fields, their sequence, and the conditions (or lack thereof) governing when they appeared. Identified which fields were universal vs. applicant-type-specific.
+
+2. **Recruitment stakeholder interviews.** Interviewed recruitment and staff to understand what data they actually needed, which fields generated bad or incomplete data, and where downstream processing was breaking down.
+
+3. **Decision tree mapping.** Built the underlying logic model — which questions gate which subsequent questions. Identified the branching paths: first-time students, transfer students, returning adult learners, military-affiliated applicants, bachelor's degree seeking, and master's degree seeking.
+
+4. **Grouping and sequencing.** Organized fields into logical thematic stages, sequenced so that early answers narrow later options. Simplified overloaded dropdowns to reduce cognitive load and input errors.
+
+5. **Prototype and flow documentation.** Built the complete high-fidelity flow in Figma — all conditional paths, all screen states, all branching logic. Documented for development handoff.
+
+## Seven stages. Infinite paths. One clear journey
+The redesigned application is organized into seven named stages, each with a clear purpose, a defined scope, and conditional logic that adapts the experience in real time based on what the applicant has already told us.
+
+<Figure
+  wide
+  src="/work/unity-admissions/admissions-old-vs-new-flow.webp"
+  alt="Old vs. new application flow diagram — 18 static steps compared to 7 conditional stages"
+  caption="Old flow vs. new flow — structure comparison."
+/>
+
+**Welcome.** Sets expectations before the applicant begins. Reduces anxiety by making the scope of the task legible upfront.
+
+**Step 1 — Personal Info.** Contact details and basic identity. Universal — every applicant sees this stage. Establishes the record before anything conditional begins.
+
+**Step 2 — Academic History.** Prior education background. The answers here are the primary gating mechanism — they determine which subsequent fields appear in Steps 3 and 5. A first-time student and a transfer student take materially different paths from this point forward.
+
+**Step 3 — Academic Aspirations.** Program selection and degree intent. Fields adapt based on Step 2 answers — eligible programs are filtered to match the applicant's academic history, so users are never shown programs they don't qualify for.
+
+**Step 4 — Demographic Info.** Optional demographic data. Presented as a clearly optional, separate stage — not buried within a longer form where its optionality was unclear.
+
+**Step 5 — Activities & Background.** Military affiliation, conviction history, and other background disclosures. These fields are fully conditional — a student with no military background sees none of them. The branching here was the most complex in the original form to untangle.
+
+**Step 6 — Communication Preferences.** How the applicant wants to be contacted. Separated from personal information so it reads as a distinct, lower-stakes choice — not one more field in an already-long form.
+
+**Step 7 — Review & Submit.** Summary of all entered information with edit access before final submission. Only shows what the applicant actually filled in — not the full 18-step form.
+
+**Confirmation.** Application submitted. Next steps communicated clearly. The first moment of relief in what was previously an anxiety-producing process.
+
+<Aside title="The Design Principle">
+
+The new form doesn't ask less, it asks the same things, but what changed is who gets asked what, and when. The complexity moved out of the user's experience and into the logic layer where it belongs. That's information architecture doing its actual job.
+
+</Aside>
+
+<Figure
+  src="/work/unity-admissions/admissions-review-submit.webp"
+  alt="Review and Submit screen, step 7 of 7, showing a summary of all entered application information"
+  caption="Step 7 — Review & Submit, product screenshot"
+/>
+
+## The work that doesn't show in screenshots
+The most meaningful improvements in this redesign aren't visible in any single screen, they live in the interactions between screens, and in decisions made at the field level.
+
+### Fixing the autocomplete problem
+
+Several fields in the original form used type-ahead autocomplete, a feature that, in theory, speeds up input and reduces errors. In practice, the dropdowns were overpopulated and the autocomplete logic would trigger at the wrong moment, creating glitches that caused values to either not save correctly or surface error states that confused users.
+
+The solution wasn't to remove autocomplete, it was to rethink the question structure upstream. By asking filtering questions earlier in the flow, I could dramatically reduce the option set for downstream dropdowns. A student who has already indicated they're pursuing an undergraduate degree doesn't need to see graduate program options in a dropdown. Smaller sets mean fewer edge cases, fewer glitch opportunities, and a faster, more confident selection experience.
+
+### Sequencing as a filter
+
+The decision to move Academic History to Step 2, immediately after personal information, was deliberate. It's the question whose answer does the most work. Once the form knows whether someone is a first-time student, a transfer student, or a master's degree-seeking student, it can confidently narrow every subsequent stage. That single early question eliminates entire branches for most users.
+
+This is the difference between a form that collects data and a form that understands context. The original form collected data, while the new one builds a picture as it goes and uses that picture to stop asking unnecessary questions.
+
+### Visible progress that doesn't lie
+
+In the original 18-step form, progress indicators were either absent or misleading — showing step 6 of 18 when many of those 18 steps were irrelevant to the user viewing them. The new design shows progress through stages, not steps, and only counts the stages that apply to this specific applicant. An applicant with no military background and a straightforward academic history genuinely has fewer stages than someone with a complex transfer situation — and their progress indicator reflects that reality.
+
+## Launch day data. What the first 24 hours showed
+The new application launched on November 17, 2026. The first day of live traffic — measured against nine days of data from the old form at unity.tfaforms.net — surfaces several early findings worth noting.
+
+### Sessions, November 10–18, 2026
+
+| Date | Old form (unity.tfaforms.net) | New application (applynow.unity.edu) |
+|---|---|---|
+| Nov 10 | about 600 | about 0 |
+| Nov 12 | about 450 | about 0 |
+| Nov 14 | about 400 | about 0 |
+| Nov 17 | about 0 | about 3,500 |
+| Nov 18 | | normalizing |
+
+On launch day, the new application’s largest channels were Paid Social (about 3,200) and Paid Search (about 1,100), with smaller cross-network, direct and organic traffic. Before launch, the old form’s largest block was Unassigned (about 1,500), followed by Referral (about 400).
+
+### Traffic migration completed cleanly
+
+The clearest signal from launch day is structural: traffic to the old form at unity.tfaforms.net dropped to near zero on November 17, the same day sessions on the new application spiked to approximately 3,500. The migration was clean — no meaningful residual traffic split across both URLs after launch. This matters because it confirms the cutover strategy worked: users arriving from paid campaigns, referral links, and organic search were routed to the new experience without a parallel-running old form creating confusion or split data.
+
+<Aside title="What the attribution gap tells you">
+
+The old form at tfaforms.net showed a large "Unassigned" session block (~1,500 of its total) throughout the pre-launch period — a GA4 attribution failure, most likely caused by the third-party form host stripping UTM parameters on redirect. The new application's GA4 implementation shows clean channel attribution on day one: Paid Social, Paid Search, Cross-network, Direct, and Organic Social are all correctly identified. **The instrumentation improvement is itself a design outcome** — not just cleaner analytics, but accurate signal for every downstream marketing and admissions decision that relies on knowing where applicants are coming from.
+
+</Aside>
+
+### Paid Social dominated launch-day traffic
+
+Approximately 3,200 of the ~3,500 launch-day sessions came from Paid Social — a channel that was essentially invisible in the old form's attribution data, buried in "Unassigned." This likely reflects an admissions marketing push timed to the launch, but it also suggests that paid social had been driving applicants to the old form all along without visibility into it. That attribution gap understated the channel's ROI for however long tfaforms.net was live. The new implementation makes that measurement possible for the first time.
+
+### What this data can't yet tell us
+
+One day of traffic data tells you arrival, not completion. The meaningful metrics for evaluating the redesign — form completion rate, stage abandonment rates, time spent per step, error rates per field — will emerge over weeks, not hours. What launch day confirms is that the new form is live, correctly instrumented, and receiving the traffic it was designed for. The harder question — whether the conditional logic, the stage structure, and the sequencing decisions are actually reducing abandonment relative to the old form — requires comparison data the old form never collected cleanly enough to serve as a valid baseline.
+
+This case study will be updated with completion and abandonment data once sufficient volume has accumulated to support meaningful comparison.
+
+## What I'd do differently
+The discovery process which included auditing the form and interviewing recruitment staff, was the right foundation. If I were to do this again I'd add one more research layer I didn't have time for: observational sessions with prospective students actually completing the application. Stakeholders know what data they need; they don't always know where applicants hesitate, which fields create confusion, or where the emotional friction lives. The form audit tells you what's there. It can't tell you what the experience of encountering it feels like.
+
+The launch-day data surfaced one gap retroactively: the old form's large "Unassigned" attribution block means there's no clean baseline for channel-specific completion rates before the redesign. That's a measurement debt I'd want to avoid on any future project by implementing proper UTM-preserving redirects and GA4 instrumentation from day one — including on whatever form or tool is being replaced. You can't measure improvement against a baseline you never captured.

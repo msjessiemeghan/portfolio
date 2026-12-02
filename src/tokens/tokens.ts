@@ -38,8 +38,8 @@ export interface Theme {
   label: string;
   description: string;
   colors: Record<SemanticRole, Primitive>;
-  /** Display face settings for Anybody: width axis 50–150, weight 100–900. */
-  display: { width: number; weight: number };
+  /** Display face (Alfa Slab One) settings. It has one weight and no width axis, so themes vary tracking. */
+  display: { tracking: string };
 }
 
 export const themes = {
@@ -55,11 +55,11 @@ export const themes = {
       rule: "violet200",
       focus: "violet600",
     },
-    display: { width: 112, weight: 800 },
+    display: { tracking: "-0.01em" },
   },
   night: {
     label: "Night",
-    description: "Same system, inverted. Wider, heavier display type.",
+    description: "Same system, inverted, with looser display tracking.",
     colors: {
       ground: "violet950",
       ink: "violet50",
@@ -69,11 +69,11 @@ export const themes = {
       rule: "violet800",
       focus: "pink300",
     },
-    display: { width: 150, weight: 900 },
+    display: { tracking: "0.03em" },
   },
   print: {
     label: "Print",
-    description: "Black ink on white stock, condensed, like a magazine page.",
+    description: "Black ink on white stock, tightly set, like a magazine page.",
     colors: {
       ground: "white",
       ink: "black",
@@ -83,7 +83,7 @@ export const themes = {
       rule: "black",
       focus: "black",
     },
-    display: { width: 50, weight: 700 },
+    display: { tracking: "-0.035em" },
   },
 } satisfies Record<string, Theme>;
 
@@ -111,8 +111,7 @@ export function themeCss(): string {
         name === defaultTheme ? `:root, [data-theme="${name}"]` : `[data-theme="${name}"]`;
       const vars = [
         ...Object.entries(c).map(([role, hex]) => `--${role}: ${hex};`),
-        `--display-wdth: ${d.width};`,
-        `--display-wght: ${d.weight};`,
+        `--display-tracking: ${d.tracking};`,
       ].join(" ");
       return `${selector} { ${vars} }`;
     })
