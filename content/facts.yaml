@@ -8,7 +8,7 @@
 #   • `verify: "<question>"` marks a line Jessie hasn't confirmed.
 #     Tailored documents must skip any bullet that still has one.
 #   • Tags drive tailoring: design-eng, product, systems, leadership,
-#     health, edu, commerce, brand, motion, 0-to-1, ai, research.
+#     health, edu, commerce, brand, motion, 0-to-1, ai, research, saas.
 # ---------------------------------------------------------------
 
 person:
@@ -249,9 +249,11 @@ experience:
           before component libraries were standard practice.
         tags: [systems, design-eng]
       - text: >-
-          Designed large-scale resort e-commerce, including a custom CMS for
-          lift-ticket and season-pass sales and the purchase experience.
-        tags: [commerce, product]
+          Designed a hosted SaaS e-commerce and content platform that several
+          ski resorts paid an ongoing fee to run: the desktop admin tools staff
+          used to manage season passes and lift tickets, pricing, shopping
+          carts, website content and marketing, and the customer storefront.
+        tags: [commerce, product, saas]
       - text: >-
           Designed the iconography and end-to-end purchase flow for Peak
           Resorts' Peak Pass, from browsing through checkout.
