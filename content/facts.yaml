@@ -362,7 +362,8 @@ independent:
         tags: [brand]
 
 skills:
-  design: [Product strategy, Interaction design, Information architecture, Design systems, Prototyping, Spec writing, Visual design, Typography, Motion]
+  design: [Product strategy, Interaction design, Information architecture (IA) and navigation, Layout and UI design, Design systems, Prototyping, Written specs and documentation, Visual design, Typography, Motion]
+  research: [Stakeholder interviews, Working-session workshops, A/B tests, Focus groups, Partnering with external research firms]
   build: [React, Next.js, HTML, CSS, JavaScript, TypeScript (reading and editing; learning to write unaided), Supabase, Capacitor, Swift (basic), Git, Storybook]
   tools: [Figma, Figma Variables, Claude Code, Cursor, Illustrator, After Effects, InDesign]
 
