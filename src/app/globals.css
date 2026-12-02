@@ -90,6 +90,15 @@ a:hover {
   align-items: baseline;
   padding: var(--space-3) var(--gutter);
 }
+.wordmark-mark {
+  display: inline-block;
+  width: 0.42em;
+  height: 0.42em;
+  margin-left: 0.08em;
+  border-radius: 50%;
+  background: var(--mark);
+  vertical-align: baseline;
+}
 .wordmark {
   font-family: var(--font-display);
   font-weight: 400;
@@ -586,4 +595,28 @@ a:hover {
 }
 .prose th {
   border-bottom: 2px solid var(--ink);
+}
+
+.figure-narrow {
+  max-width: 30rem;
+}
+.zoom {
+  display: block;
+  position: relative;
+  cursor: zoom-in;
+}
+.zoom-hint {
+  position: absolute;
+  right: var(--space-1);
+  bottom: var(--space-1);
+  padding: 0.2em 0.7em;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ground);
+  font-size: var(--step--1);
+  font-weight: 700;
+}
+.zoom:hover .zoom-hint,
+.zoom:focus-visible .zoom-hint {
+  background: var(--accent);
 }

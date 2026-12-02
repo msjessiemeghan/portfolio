@@ -19,6 +19,8 @@ export const primitives = {
   slate500: "#5A5480",
   slate300: "#A9A3CC",
   pink300: "#FF8FC6",
+  /** Pantone 15-0343 Greenery, Color of the Year 2017. The logo mark. */
+  greenery: "#88B04B",
   white: "#FFFFFF",
   black: "#000000",
 } as const;
@@ -32,7 +34,8 @@ export type SemanticRole =
   | "accent"
   | "bloom"
   | "rule"
-  | "focus";
+  | "focus"
+  | "mark";
 
 export interface Theme {
   label: string;
@@ -54,6 +57,7 @@ export const themes = {
       bloom: "pink300",
       rule: "violet200",
       focus: "violet600",
+      mark: "greenery",
     },
     display: { tracking: "-0.01em" },
   },
@@ -68,6 +72,7 @@ export const themes = {
       bloom: "pink300",
       rule: "violet800",
       focus: "pink300",
+      mark: "greenery",
     },
     display: { tracking: "0.03em" },
   },
@@ -82,6 +87,7 @@ export const themes = {
       bloom: "black",
       rule: "black",
       focus: "black",
+      mark: "black",
     },
     display: { tracking: "-0.035em" },
   },

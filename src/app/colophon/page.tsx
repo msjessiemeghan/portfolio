@@ -11,6 +11,7 @@ const roles: { role: SemanticRole; use: string }[] = [
   { role: "bloom", use: "The one decorative stroke" },
   { role: "rule", use: "Hairlines" },
   { role: "focus", use: "Keyboard focus ring" },
+  { role: "mark", use: "The circle in the JL logo (Greenery)" },
 ];
 
 export default function Colophon() {

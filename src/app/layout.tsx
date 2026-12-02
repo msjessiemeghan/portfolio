@@ -32,6 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="site-header">
           <Link href="/" className="wordmark" aria-label="Jessie Lacey, home">
             JL
+            <span className="wordmark-mark" aria-hidden="true" />
           </Link>
           <nav aria-label="Site">
             <Link href="/#work">Work</Link>

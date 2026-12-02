@@ -27,21 +27,39 @@ export function Aside({ title, children }: { title: string; children: ReactNode 
   );
 }
 
-/** One image with a caption. `wide` lets it run past the text column. */
+/**
+ * One image with a caption.
+ * size: "narrow" for portrait product screenshots, "wide" to run past the text column.
+ * zoom: link the image to its full-size file, for dense diagrams.
+ */
 export function Figure({
   src,
   alt,
   caption,
   wide = false,
+  size,
+  zoom = false,
 }: {
   src: string;
   alt: string;
   caption?: string;
   wide?: boolean;
+  size?: "narrow" | "column" | "wide";
+  zoom?: boolean;
 }) {
+  const s = size ?? (wide ? "wide" : "column");
+  const cls = s === "wide" ? "figure figure-wide" : s === "narrow" ? "figure figure-narrow" : "figure";
+  const img = <img src={asset(src)} alt={alt} loading="lazy" decoding="async" />;
   return (
-    <figure className={wide ? "figure figure-wide" : "figure"}>
-      <img src={asset(src)} alt={alt} loading="lazy" decoding="async" />
+    <figure className={cls}>
+      {zoom ? (
+        <a className="zoom" href={asset(src)} target="_blank" rel="noopener">
+          {img}
+          <span className="zoom-hint">Open full size</span>
+        </a>
+      ) : (
+        img
+      )}
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
