@@ -48,6 +48,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <a href="https://github.com/msjessiemeghan/portfolio">GitHub</a>.
           </p>
           <p>
+            <a href="mailto:msjessiemeghan@gmail.com">msjessiemeghan@gmail.com</a>
+            {"  /  "}
             <a href="https://linkedin.com/in/jessiemlacey">LinkedIn</a>
             {"  /  "}
             <a href="https://github.com/msjessiemeghan">GitHub</a>
