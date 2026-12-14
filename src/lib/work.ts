@@ -7,7 +7,7 @@ export interface WorkMeta {
   title: string;
   summary: string;
   role: string;
-  year: string;
+  year?: string;
   status: string;
   order: number;
   tags: string[];

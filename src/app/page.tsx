@@ -42,7 +42,7 @@ export default function Home() {
                 <p className="work-meta">
                   <span>{w.role}</span>
                   <span>{w.status}</span>
-                  <span>{w.year}</span>
+                  {w.year && <span>{w.year}</span>}
                 </p>
               </>
             );

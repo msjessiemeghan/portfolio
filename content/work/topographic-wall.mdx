@@ -1,0 +1,65 @@
+---
+title: A topographic wall of Maine
+summary: USGS elevation data turned into 3D-printed tiles covering a 9-by-9.5-foot wall, and a layered relief map with the ocean floor beneath clear acrylic.
+role: Designer and maker
+status: Installed in my home
+order: 3.5
+tags: [GIS, 3D modeling, Fusion 360, 3D printing]
+---
+
+I love classic topographic posters. I wanted a dramatic accent wall, a reason to stretch my 3D modeling skills, and a project that would use my printers to their full capacity. So I mapped Maine onto the wall beside my staircase.
+
+<Figure
+  size="column"
+  src="/work/topographic-wall/wall-room.webp"
+  alt="A deep teal relief wall behind a black spiral staircase, surrounded by houseplants, hanging mirror-ball planters and candles."
+  caption="The finished wall. It's one color, so the light coming across it does the work."
+/>
+
+## From GIS data to a wall
+
+The wall covers as much of Maine as fits in 9 by 9.5 feet, along with the neighboring parts of Canada, the White Mountains and the Gulf of Maine, down to Cape Cod.
+
+- **Data:** raw elevation from the USGS 3D Elevation Program (3DEP) 10-meter collection.
+- **Modeling:** converted into 3D terrain in Autodesk Fusion 360, with the height exaggerated ten times.
+- **Tiles:** 81 whole tiles and 17 half tiles, each about 12 inches square.
+
+<Pair
+  caption="Up close, the tiles read as terrain: ridgelines, river valleys and the seams between tiles."
+  left={{ src: "/work/topographic-wall/wall-stair.webp", alt: "Close view of the relief wall beside the staircase rail, lit by candles, showing ridges and valleys and faint seams between tiles.", label: "By the stairs" }}
+  right={{ src: "/work/topographic-wall/wall-detail.webp", alt: "Close view of the teal relief wall behind potted plants, showing a lake and the folds of the terrain.", label: "Detail" }}
+/>
+
+## The hard part was scale
+
+<Decision title="Keep every tile findable">
+
+Ninety-eight tiles is a puzzle with no picture on the box. I tracked every tile on graph paper and wrote down the coordinates at each of its corners, so I always knew where a tile belonged and its edges lined up with its neighbors when I put the wall together.
+
+</Decision>
+
+The map also had to stay true as it moved down the wall. Lines of longitude get closer together the further north you go, so a strip of the map squishes differently at each latitude. I adjusted the proportions row by row to make up for that shift, so the tiles stayed aligned from top to bottom.
+
+## A relief map in layers
+
+I also made a framed relief map covering a wider stretch of the Northeast and the Atlantic beyond it. This one is printed in color: a multi-color printer changes filament at set elevations, so the lowlands, hills and highest peaks each get their own color.
+
+<Figure
+  wide
+  src="/work/topographic-wall/framed-map.webp"
+  alt="A multi-color 3D-printed relief map of northeastern North America, from the Great Lakes to Nova Scotia, with green and tan land, light blue shallows and a deep navy ocean floor."
+  caption="Land colored by elevation, with the continental shelf dropping off into the deep Atlantic."
+/>
+
+The ocean is its own layer. Clear acrylic sits at sea level, and the seafloor underneath it is printed from ETOPO1 bathymetry data, so you look through the water to the depth below. The land and the ocean floor were printed as two separate parts.
+
+<Figure
+  size="column"
+  src="/work/topographic-wall/framed-layers.webp"
+  alt="A hand lifting the printed land layer off the frame, revealing the separately printed ocean floor below in shades of blue."
+  caption="The land lifts away from the ocean floor printed beneath it."
+/>
+
+## What it taught me
+
+This project took GIS data all the way from the source to a physical object people walk past every day: picking the dataset, deciding how much to exaggerate it, correcting the projection, and planning a system so 98 parts would go back together in the right order.

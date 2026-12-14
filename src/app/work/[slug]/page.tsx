@@ -44,10 +44,12 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
             <dt>Status</dt>
             <dd>{w.status}</dd>
           </div>
-          <div>
-            <dt>When</dt>
-            <dd>{w.year}</dd>
-          </div>
+          {w.year && (
+            <div>
+              <dt>When</dt>
+              <dd>{w.year}</dd>
+            </div>
+          )}
           <div>
             <dt>Areas</dt>
             <dd>{w.tags.join(", ")}</dd>
