@@ -146,6 +146,12 @@ experience:
           single-screen digital workflow integrated with Salesforce and Adobe Sign.
         tags: [product, edu]
       - text: >-
+          The ADA workflow, with separate student and healthcare-provider
+          flows, went live in Dec 2026. The first case on it took the
+          ADA coordinator 1 hour in total; a case used to take nearly 7 hours
+          of working time.
+        tags: [product, edu, outcome]
+      - text: >-
           Built four React learning games and a personality-quiz profile system
           for the Prospect Portal.
         tags: [design-eng, edu, 0-to-1]
