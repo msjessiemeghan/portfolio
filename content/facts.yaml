@@ -171,6 +171,16 @@ experience:
           Mentor and direct temporary design contractors on the design system
           and craft standards.
         tags: [leadership]
+      - text: >-
+          Mapped the entire student lifecycle from zero, with a build map for
+          developers and a communications map for the marketing team.
+        tags: [product, research, edu]
+      - text: >-
+          Built a UX research dashboard for usability testing: guided tasks,
+          click maps, paths, time on screen and in-context feedback, with no
+          typed text recorded. Staff stakeholders tested the screens, and I
+          changed the designs based on what they found.
+        tags: [research, design-eng]
 
   - id: teva
     company: Teva Pharmaceuticals
