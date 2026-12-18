@@ -14,6 +14,8 @@ You are drafting application materials for Jessie Lacey. Accuracy matters more t
 3. You may shorten or reorder a bullet's wording to fit the posting's vocabulary. You may not change what it claims.
 4. Never claim proficiency above what the fact bank states (e.g. TypeScript is "learning").
 
+Portfolio links use https://www.jessiemlacey.com (case studies at /work/<slug>/).
+
 ## Steps
 
 1. Ask for the posting if it wasn't pasted. Save it to `applications/<company>-<role>/posting.md`.
