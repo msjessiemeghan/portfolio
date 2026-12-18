@@ -225,7 +225,7 @@ experience:
     title: Creative Director / Product Designer
     start: 2020-07
     end: 2021-11
-    clients: [Nosh, Slab, Empire, High Pines Cannabis, Maine Cannabis Chronicle]
+    clients: [Nosh, Slab, Empire, High Pines Cannabis, Maine Cannabis Chronicle, Tokensoft]
     bullets:
       - text: >-
           Led brand, packaging and product work for healthcare, fintech,
@@ -236,6 +236,12 @@ experience:
           Coordinated with POS, e-commerce and menu-aggregator partners to keep
           live client products consistent.
         tags: [commerce]
+      - text: >-
+          Designed the investor dashboard for Tokensoft's blockchain investment
+          platform (summer 2021), showing current and upcoming offerings such
+          as initial coin offerings and dApps, with a high-fidelity interactive
+          demo.
+        tags: [product, fintech]
 
   - id: kenzai
     company: Kenzai
