@@ -146,6 +146,17 @@ experience:
           single-screen digital workflow integrated with Salesforce and Adobe Sign.
         tags: [product, edu]
       - text: >-
+          Designed a Credit Management section in the Student Portal with a
+          combined transfer-credit and credit-for-prior-learning progress bar,
+          and a guided Credit for Prior Learning portfolio flow: students
+          choose the course they're challenging, see its learning outcomes,
+          upload evidence against each outcome, and pay the fee at submission
+          or later, replacing a manual email-and-dean process.
+        tags: [product, edu]
+      - text: >-
+          Designed the financial aid appeals flow.
+        tags: [product, edu]
+      - text: >-
           The ADA workflow, with separate student and healthcare-provider
           flows, went live in Dec 2026. The first case on it took the
           ADA coordinator 1 hour in total; a case used to take nearly 7 hours
