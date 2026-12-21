@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomy of a UX Unicorn · Jessie Lacey</title>
+<meta name="description" content="An interactive map of the disciplines, deliverables, collaborators and design-thinking phases behind a full-spectrum UX role.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Jessie Lacey design tokens v0.6.0. Copied from the JL design system release; do not edit by hand.
+   Layers: --p-*   primitives (raw palette and scales)
+           --ds-*  theme (Daylight / Night / Print): use these in product code
+           --aud-* audience (): set data-audience on <html> or any container
+           --c-*   component tokens (reference --ds-*)
+   Theme: follows the OS setting; force with <html data-theme="light|daylight|dark|night|print">. */
+
+:root {
+  --p-color-violet-50: #F4F2FF;
+  --p-color-violet-100: #E4DEFF;
+  --p-color-violet-200: #D9D3F5;
+  --p-color-violet-400: #9C83FF;
+  --p-color-violet-600: #5E2BFF;
+  --p-color-violet-800: #2E2760;
+  --p-color-violet-900: #1C1446;
+  --p-color-violet-950: #140F33;
+  --p-color-slate-300: #A9A3CC;
+  --p-color-slate-500: #5A5480;
+  --p-color-pink-300: #FF8FC6;
+  --p-color-white: #FFFFFF;
+  --p-color-black: #000000;
+  --p-color-green-100: #DDF5EA;
+  --p-color-green-300: #6FD6A6;
+  --p-color-green-700: #116149;
+  --p-color-green-900: #0F2E25;
+  --p-color-amber-100: #FFF0D6;
+  --p-color-amber-300: #FFC266;
+  --p-color-amber-700: #8A4B00;
+  --p-color-amber-900: #33230A;
+  --p-color-red-100: #FFE4E4;
+  --p-color-red-300: #FF8A80;
+  --p-color-red-700: #B3261E;
+  --p-color-red-900: #3B1212;
+  --p-color-raspberry-100: #FFE6F2;
+  --p-color-raspberry-700: #A3135A;
+  --p-color-raspberry-900: #3A0D24;
+  --p-color-overlay-scrim: rgba(20, 15, 51, 0.6);
+  --p-color-overlay-scrim-night: rgba(0, 0, 0, 0.65);
+  --p-color-greenery: #88B04B;
+  --p-font-family-display: "Alfa Slab One", "Rockwell", Georgia, serif;
+  --p-font-family-sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --p-font-weight-regular: 400;
+  --p-font-weight-medium: 700;
+  --p-font-weight-semibold: 700;
+  --p-font-weight-bold: 700;
+  --p-font-weight-display: 400;
+  --p-font-size-100: 12px;
+  --p-font-size-200: 13px;
+  --p-font-size-300: 14.4px;
+  --p-font-size-400: 16px;
+  --p-font-size-500: 18px;
+  --p-font-size-600: 22.5px;
+  --p-font-size-700: 28.1px;
+  --p-font-size-800: 35.2px;
+  --p-font-size-900: 44px;
+  --p-line-height-tight: 1.1;
+  --p-line-height-normal: 1.55;
+  --p-line-height-relaxed: 1.7;
+  --p-space-0: 0px;
+  --p-space-25: 2px;
+  --p-space-50: 4px;
+  --p-space-75: 6px;
+  --p-space-100: 8px;
+  --p-space-200: 12px;
+  --p-space-250: 14px;
+  --p-space-300: 16px;
+  --p-space-400: 20px;
+  --p-space-500: 24px;
+  --p-space-600: 32px;
+  --p-space-700: 40px;
+  --p-space-800: 48px;
+  --p-space-900: 64px;
+  --p-space-1000: 104px;
+  --p-radius-xs: 2px;
+  --p-radius-sm: 4px;
+  --p-radius-md: 10px;
+  --p-radius-lg: 14px;
+  --p-radius-xl: 14px;
+  --p-radius-full: 9999px;
+  --p-radius-control: 10px;
+  --p-radius-button: 9999px;
+  --p-motion-duration-fast: 200ms;
+  --p-motion-duration-medium: 300ms;
+  --p-motion-duration-slow: 700ms;
+  --p-motion-easing-standard: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --p-motion-easing-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --p-breakpoint-sm: 640px;
+  --p-breakpoint-md: 832px;
+  --p-breakpoint-lg: 1024px;
+  --p-layout-max-width: 1312px;
+  --p-progress-height-thin: 6px;
+  --p-progress-height-thick: 16px;
+  --p-opacity-30: 0.3;
+  --p-opacity-full: 1;
+  --p-shadow-raised: none;
+  --p-shadow-overlay: 0 18px 48px rgba(20, 15, 51, 0.28);
+}
+
+:root,
+:root[data-theme="light"],
+[data-theme="light"],
+:root[data-theme="daylight"],
+[data-theme="daylight"] {
+  color-scheme: light;
+  --ds-role-ground: var(--p-color-violet-50);
+  --ds-role-ink: var(--p-color-violet-900);
+  --ds-role-muted: var(--p-color-slate-500);
+  --ds-role-accent: var(--p-color-violet-600);
+  --ds-role-bloom: var(--p-color-pink-300);
+  --ds-role-rule: var(--p-color-violet-200);
+  --ds-role-focus: var(--p-color-violet-600);
+  --ds-role-mark: var(--p-color-greenery);
+  --ds-heading-variation: normal;
+  --ds-display-width: 112;
+  --ds-display-weight: 800;
+  --ds-display-letter-spacing: -0.01em;
+  --ds-surface-page: var(--ds-role-ground);
+  --ds-surface-raised: var(--p-color-white);
+  --ds-surface-card-alt: var(--p-color-violet-50);
+  --ds-surface-chrome: var(--p-color-violet-900);
+  --ds-surface-nav-active: var(--p-color-violet-800);
+  --ds-surface-chrome-hover: var(--p-color-violet-800);
+  --ds-surface-sunken: var(--p-color-violet-100);
+  --ds-surface-hover: var(--p-color-violet-100);
+  --ds-surface-brand-subtle: var(--p-color-violet-100);
+  --ds-surface-input: var(--p-color-white);
+  --ds-surface-muted: var(--p-color-violet-50);
+  --ds-surface-deep: var(--p-color-violet-950);
+  --ds-surface-overlay: var(--p-color-overlay-scrim);
+  --ds-text-default: var(--ds-role-ink);
+  --ds-text-body: var(--p-color-violet-800);
+  --ds-text-subtle: var(--ds-role-muted);
+  --ds-text-muted: var(--p-color-slate-300);
+  --ds-text-disabled: var(--p-color-slate-300);
+  --ds-text-heading: var(--ds-role-ink);
+  --ds-text-on-chrome: var(--p-color-violet-50);
+  --ds-text-link: var(--ds-role-accent);
+  --ds-text-link-on-tint: var(--p-color-violet-600);
+  --ds-border-default: var(--ds-role-rule);
+  --ds-border-divider: var(--ds-role-rule);
+  --ds-border-focus: var(--ds-role-focus);
+  --ds-border-strong: var(--p-color-slate-300);
+  --ds-border-brand-subtle: var(--p-color-violet-200);
+  --ds-border-warning: var(--p-color-amber-300);
+  --ds-border-input: var(--p-color-slate-500);
+  --ds-status-success-surface: var(--p-color-green-100);
+  --ds-status-success-subtle: var(--p-color-green-100);
+  --ds-status-success-emphasis: var(--p-color-green-300);
+  --ds-status-success-text: var(--p-color-green-700);
+  --ds-status-success-base: var(--p-color-green-700);
+  --ds-status-warning-surface: var(--p-color-amber-100);
+  --ds-status-warning-emphasis: var(--p-color-amber-300);
+  --ds-status-warning-text: var(--p-color-amber-700);
+  --ds-status-warning-base: var(--p-color-amber-700);
+  --ds-status-error-surface: var(--p-color-red-100);
+  --ds-status-error-text: var(--p-color-red-700);
+  --ds-status-error-base: var(--p-color-red-700);
+  --ds-status-info-surface: var(--p-color-violet-100);
+  --ds-status-info-text: var(--p-color-violet-600);
+  --ds-status-info-base: var(--p-color-violet-600);
+  --ds-status-review-surface: var(--p-color-raspberry-100);
+  --ds-status-review-text: var(--p-color-raspberry-700);
+  --ds-status-review-surface-hover: var(--p-color-raspberry-100);
+  --ds-status-hold-surface: var(--p-color-amber-100);
+  --ds-status-hold-text: var(--p-color-amber-700);
+  --ds-status-pending-surface: var(--p-color-amber-100);
+  --ds-status-pending-text: var(--p-color-amber-700);
+  --ds-status-incomplete-surface: var(--p-color-violet-100);
+  --ds-status-incomplete-text: var(--p-color-slate-500);
+  --ds-action-primary: var(--ds-role-ink);
+  --ds-action-primary-hover: var(--p-color-violet-800);
+  --ds-action-on-primary: var(--ds-role-ground);
+  --ds-action-cta: var(--ds-role-accent);
+  --ds-action-cta-hover: var(--p-color-violet-800);
+  --ds-action-on-cta: var(--p-color-white);
+  --ds-progress-brand-fill: var(--ds-role-accent);
+  --c-stepper-node-upcoming-bg: var(--ds-surface-muted);
+  --c-stepper-node-upcoming-fg: var(--ds-text-subtle);
+  --c-stepper-node-active-bg: var(--ds-surface-chrome);
+  --c-stepper-node-active-fg: var(--ds-text-on-chrome);
+  --c-stepper-node-exception-bg: var(--ds-status-warning-surface);
+  --c-stepper-node-exception-fg: var(--ds-status-warning-text);
+  --c-stepper-node-complete-bg: var(--ds-status-success-surface);
+  --c-stepper-node-complete-fg: var(--ds-status-success-text);
+  --c-stepper-node-locked-bg: var(--ds-surface-muted);
+  --c-stepper-node-locked-fg: var(--ds-text-muted);
+  --c-stepper-label-upcoming: var(--ds-text-subtle);
+  --c-stepper-label-active: var(--ds-text-heading);
+  --c-stepper-label-complete: var(--ds-text-subtle);
+  --c-stepper-connector-done: var(--ds-border-focus);
+  --c-stepper-connector-ahead: var(--ds-border-default);
+  --c-field-label-text: var(--ds-text-body);
+  --c-field-required: var(--ds-status-error-base);
+  --c-field-helper: var(--ds-text-subtle);
+  --c-field-error-text: var(--ds-status-error-text);
+  --c-field-error-icon: var(--ds-status-error-base);
+  --c-input-bg: var(--ds-surface-input);
+  --c-input-border: var(--ds-border-input);
+  --c-input-border-focus: var(--ds-border-focus);
+  --c-input-border-error: var(--ds-status-error-base);
+  --c-input-text: var(--ds-text-default);
+  --c-input-placeholder: var(--ds-text-subtle);
+  --c-input-disabled-bg: var(--ds-surface-muted);
+  --c-input-radius: var(--p-radius-md);
+  --c-input-border-disabled: rgba(229, 231, 235, 0.4);
+  --c-upload-zone-bg: var(--ds-surface-muted);
+  --c-upload-zone-bg-hover: var(--ds-surface-brand-subtle);
+  --c-upload-zone-bg-error: var(--ds-status-error-surface);
+  --c-upload-zone-border: var(--ds-border-default);
+  --c-upload-zone-border-hover: var(--ds-border-focus);
+  --c-upload-zone-border-error: var(--ds-status-error-base);
+  --c-upload-zone-radius: var(--p-radius-lg);
+  --c-upload-icon-default: var(--ds-text-subtle);
+  --c-upload-icon-hover: var(--ds-text-heading);
+  --c-upload-file-name: var(--ds-text-body);
+  --c-upload-file-meta: var(--ds-text-subtle);
+  --c-upload-remove-default: var(--ds-text-subtle);
+  --c-upload-remove-hover: var(--ds-status-error-text);
+  --c-callout-info-border: var(--ds-status-info-base);
+  --c-callout-success-border: var(--ds-status-success-base);
+  --c-callout-warning-border: var(--ds-status-warning-base);
+  --c-callout-error-border: var(--ds-status-error-base);
+  --c-callout-neutral-border: var(--ds-border-default);
+  --c-callout-radius: var(--p-radius-lg);
+  --c-callout-padding: var(--p-space-300);
+  --c-callout-icon-gap: var(--p-space-200);
+  --c-callout-border-opacity: var(--p-opacity-full);
+  --c-callout-link: var(--ds-text-link-on-tint);
+  --c-callout-tag-text: var(--ds-surface-raised);
+  --c-stat-hero-font: var(--p-font-family-display);
+  --c-stat-hero-size: var(--p-font-size-900);
+  --c-stat-section-size: var(--p-font-size-700);
+  --c-stat-inline-size: var(--p-font-size-500);
+  --c-stat-label: var(--ds-text-subtle);
+  --c-stat-sub: var(--ds-text-subtle);
+  --c-segmented-container-bg: var(--ds-surface-muted);
+  --c-segmented-active-bg: var(--ds-surface-raised);
+  --c-segmented-inactive-text: var(--ds-text-subtle);
+  --c-segmented-active-text: var(--ds-text-default);
+  --c-segmented-tab-active-text: var(--ds-text-heading);
+  --c-segmented-tab-border: var(--ds-surface-chrome);
+  --c-segmented-tab-line: var(--ds-border-divider);
+  --c-nav-item-default-text: var(--ds-text-on-chrome);
+  --c-nav-item-hover-bg: var(--ds-surface-nav-active);
+  --c-nav-item-active-bg: var(--ds-surface-nav-active);
+  --c-nav-item-badge-bg: var(--ds-status-error-base);
+  --c-nav-item-badge-text: var(--ds-surface-raised);
+  --c-table-header-bg: var(--ds-surface-muted);
+  --c-table-header-text: var(--ds-text-subtle);
+  --c-table-row-bg: var(--ds-surface-raised);
+  --c-table-row-hover: var(--ds-surface-hover);
+  --c-table-row-border: var(--ds-border-divider);
+  --c-table-row-text: var(--ds-text-default);
+  --c-table-row-secondary: var(--ds-text-subtle);
+  --c-accordion-header-bg: var(--ds-surface-raised);
+  --c-accordion-header-bg-expanded: var(--ds-surface-muted);
+  --c-accordion-header-hover: var(--ds-surface-hover);
+  --c-accordion-header-text: var(--ds-text-default);
+  --c-accordion-header-subtitle: var(--ds-text-subtle);
+  --c-accordion-chevron: var(--ds-text-subtle);
+  --c-accordion-content-bg: var(--ds-surface-raised);
+  --c-accordion-border: var(--ds-border-divider);
+  --c-kv-label-text: var(--ds-text-subtle);
+  --c-kv-value-text: var(--ds-text-default);
+  --c-kv-border: var(--ds-border-divider);
+  --c-search-icon: var(--ds-text-subtle);
+  --c-search-clear: var(--ds-text-subtle);
+  --c-search-clear-hover: var(--ds-text-body);
+  --c-iconbtn-icon: var(--ds-text-subtle);
+  --c-iconbtn-icon-hover: var(--ds-text-body);
+  --c-iconbtn-hover-bg: var(--ds-surface-hover);
+  --c-avatar-placeholder-bg: var(--ds-surface-brand-subtle);
+  --c-avatar-initials: var(--ds-text-heading);
+  --c-avatar-border: var(--ds-surface-raised);
+  --c-notif-badge-bg: var(--ds-status-error-base);
+  --c-notif-badge-text: var(--ds-surface-raised);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:is([data-theme="light"], [data-theme="daylight"])) {
+    color-scheme: dark;
+    --ds-role-ground: var(--p-color-violet-950);
+    --ds-role-ink: var(--p-color-violet-50);
+    --ds-role-muted: var(--p-color-slate-300);
+    --ds-role-accent: var(--p-color-violet-400);
+    --ds-role-rule: var(--p-color-violet-800);
+    --ds-role-focus: var(--p-color-pink-300);
+    --ds-display-width: 150;
+    --ds-display-weight: 900;
+    --ds-display-letter-spacing: 0.03em;
+    --ds-surface-raised: var(--p-color-violet-900);
+    --ds-surface-card-alt: var(--p-color-violet-900);
+    --ds-surface-sunken: var(--p-color-violet-950);
+    --ds-surface-hover: var(--p-color-violet-800);
+    --ds-surface-brand-subtle: var(--p-color-violet-800);
+    --ds-surface-input: var(--p-color-violet-950);
+    --ds-surface-muted: var(--p-color-violet-950);
+    --ds-surface-deep: var(--p-color-black);
+    --ds-surface-overlay: var(--p-color-overlay-scrim-night);
+    --ds-text-body: var(--p-color-violet-100);
+    --ds-text-muted: var(--p-color-slate-500);
+    --ds-text-disabled: var(--p-color-slate-500);
+    --ds-text-link-on-tint: var(--p-color-violet-200);
+    --ds-border-strong: var(--p-color-slate-500);
+    --ds-border-brand-subtle: var(--p-color-violet-800);
+    --ds-border-input: var(--p-color-slate-300);
+    --ds-status-success-surface: var(--p-color-green-900);
+    --ds-status-success-subtle: var(--p-color-green-900);
+    --ds-status-success-text: var(--p-color-green-300);
+    --ds-status-success-base: var(--p-color-green-300);
+    --ds-status-warning-surface: var(--p-color-amber-900);
+    --ds-status-warning-text: var(--p-color-amber-300);
+    --ds-status-warning-base: var(--p-color-amber-300);
+    --ds-status-error-surface: var(--p-color-red-900);
+    --ds-status-error-text: var(--p-color-red-300);
+    --ds-status-error-base: var(--p-color-red-300);
+    --ds-status-info-surface: var(--p-color-violet-800);
+    --ds-status-info-text: var(--p-color-violet-200);
+    --ds-status-info-base: var(--p-color-violet-400);
+    --ds-status-review-surface: var(--p-color-raspberry-900);
+    --ds-status-review-text: var(--p-color-pink-300);
+    --ds-status-review-surface-hover: var(--p-color-raspberry-900);
+    --ds-status-hold-surface: var(--p-color-amber-900);
+    --ds-status-hold-text: var(--p-color-amber-300);
+    --ds-status-pending-surface: var(--p-color-amber-900);
+    --ds-status-pending-text: var(--p-color-amber-300);
+    --ds-status-incomplete-surface: var(--p-color-violet-800);
+    --ds-status-incomplete-text: var(--p-color-slate-300);
+    --ds-action-primary-hover: var(--p-color-violet-200);
+    --ds-action-cta-hover: var(--p-color-violet-200);
+    --ds-action-on-cta: var(--p-color-violet-950);
+  }
+}
+
+:root[data-theme="dark"],
+[data-theme="dark"],
+:root[data-theme="night"],
+[data-theme="night"] {
+  color-scheme: dark;
+  --ds-role-ground: var(--p-color-violet-950);
+  --ds-role-ink: var(--p-color-violet-50);
+  --ds-role-muted: var(--p-color-slate-300);
+  --ds-role-accent: var(--p-color-violet-400);
+  --ds-role-rule: var(--p-color-violet-800);
+  --ds-role-focus: var(--p-color-pink-300);
+  --ds-display-width: 150;
+  --ds-display-weight: 900;
+  --ds-display-letter-spacing: 0.03em;
+  --ds-surface-raised: var(--p-color-violet-900);
+  --ds-surface-card-alt: var(--p-color-violet-900);
+  --ds-surface-sunken: var(--p-color-violet-950);
+  --ds-surface-hover: var(--p-color-violet-800);
+  --ds-surface-brand-subtle: var(--p-color-violet-800);
+  --ds-surface-input: var(--p-color-violet-950);
+  --ds-surface-muted: var(--p-color-violet-950);
+  --ds-surface-deep: var(--p-color-black);
+  --ds-surface-overlay: var(--p-color-overlay-scrim-night);
+  --ds-text-body: var(--p-color-violet-100);
+  --ds-text-muted: var(--p-color-slate-500);
+  --ds-text-disabled: var(--p-color-slate-500);
+  --ds-text-link-on-tint: var(--p-color-violet-200);
+  --ds-border-strong: var(--p-color-slate-500);
+  --ds-border-brand-subtle: var(--p-color-violet-800);
+  --ds-border-input: var(--p-color-slate-300);
+  --ds-status-success-surface: var(--p-color-green-900);
+  --ds-status-success-subtle: var(--p-color-green-900);
+  --ds-status-success-text: var(--p-color-green-300);
+  --ds-status-success-base: var(--p-color-green-300);
+  --ds-status-warning-surface: var(--p-color-amber-900);
+  --ds-status-warning-text: var(--p-color-amber-300);
+  --ds-status-warning-base: var(--p-color-amber-300);
+  --ds-status-error-surface: var(--p-color-red-900);
+  --ds-status-error-text: var(--p-color-red-300);
+  --ds-status-error-base: var(--p-color-red-300);
+  --ds-status-info-surface: var(--p-color-violet-800);
+  --ds-status-info-text: var(--p-color-violet-200);
+  --ds-status-info-base: var(--p-color-violet-400);
+  --ds-status-review-surface: var(--p-color-raspberry-900);
+  --ds-status-review-text: var(--p-color-pink-300);
+  --ds-status-review-surface-hover: var(--p-color-raspberry-900);
+  --ds-status-hold-surface: var(--p-color-amber-900);
+  --ds-status-hold-text: var(--p-color-amber-300);
+  --ds-status-pending-surface: var(--p-color-amber-900);
+  --ds-status-pending-text: var(--p-color-amber-300);
+  --ds-status-incomplete-surface: var(--p-color-violet-800);
+  --ds-status-incomplete-text: var(--p-color-slate-300);
+  --ds-action-primary-hover: var(--p-color-violet-200);
+  --ds-action-cta-hover: var(--p-color-violet-200);
+  --ds-action-on-cta: var(--p-color-violet-950);
+}
+
+:root[data-theme="print"],
+[data-theme="print"] {
+  color-scheme: light;
+  --ds-role-ground: var(--p-color-white);
+  --ds-role-ink: var(--p-color-black);
+  --ds-role-muted: var(--p-color-black);
+  --ds-role-accent: var(--p-color-black);
+  --ds-role-bloom: var(--p-color-black);
+  --ds-role-rule: var(--p-color-black);
+  --ds-role-focus: var(--p-color-black);
+  --ds-role-mark: var(--p-color-black);
+  --ds-heading-variation: normal;
+  --ds-display-width: 50;
+  --ds-display-weight: 700;
+  --ds-display-letter-spacing: -0.035em;
+  --ds-surface-page: var(--ds-role-ground);
+  --ds-surface-raised: var(--p-color-white);
+  --ds-surface-card-alt: var(--p-color-white);
+  --ds-surface-chrome: var(--p-color-white);
+  --ds-surface-nav-active: var(--p-color-white);
+  --ds-surface-chrome-hover: var(--p-color-white);
+  --ds-surface-sunken: var(--p-color-white);
+  --ds-surface-hover: var(--p-color-white);
+  --ds-surface-brand-subtle: var(--p-color-white);
+  --ds-surface-input: var(--p-color-white);
+  --ds-surface-muted: var(--p-color-white);
+  --ds-surface-deep: var(--p-color-black);
+  --ds-surface-overlay: var(--p-color-overlay-scrim);
+  --ds-text-default: var(--ds-role-ink);
+  --ds-text-body: var(--p-color-black);
+  --ds-text-subtle: var(--ds-role-muted);
+  --ds-text-muted: var(--p-color-black);
+  --ds-text-disabled: var(--p-color-black);
+  --ds-text-heading: var(--ds-role-ink);
+  --ds-text-on-chrome: var(--p-color-black);
+  --ds-text-link: var(--ds-role-accent);
+  --ds-text-link-on-tint: var(--p-color-black);
+  --ds-border-default: var(--ds-role-rule);
+  --ds-border-divider: var(--ds-role-rule);
+  --ds-border-focus: var(--ds-role-focus);
+  --ds-border-strong: var(--p-color-black);
+  --ds-border-brand-subtle: var(--p-color-black);
+  --ds-border-warning: var(--p-color-black);
+  --ds-border-input: var(--p-color-black);
+  --ds-status-success-surface: var(--p-color-white);
+  --ds-status-success-subtle: var(--p-color-white);
+  --ds-status-success-emphasis: var(--p-color-black);
+  --ds-status-success-text: var(--p-color-black);
+  --ds-status-success-base: var(--p-color-black);
+  --ds-status-warning-surface: var(--p-color-white);
+  --ds-status-warning-emphasis: var(--p-color-black);
+  --ds-status-warning-text: var(--p-color-black);
+  --ds-status-warning-base: var(--p-color-black);
+  --ds-status-error-surface: var(--p-color-white);
+  --ds-status-error-text: var(--p-color-black);
+  --ds-status-error-base: var(--p-color-black);
+  --ds-status-info-surface: var(--p-color-white);
+  --ds-status-info-text: var(--p-color-black);
+  --ds-status-info-base: var(--p-color-black);
+  --ds-status-review-surface: var(--p-color-white);
+  --ds-status-review-text: var(--p-color-black);
+  --ds-status-review-surface-hover: var(--p-color-white);
+  --ds-status-hold-surface: var(--p-color-white);
+  --ds-status-hold-text: var(--p-color-black);
+  --ds-status-pending-surface: var(--p-color-white);
+  --ds-status-pending-text: var(--p-color-black);
+  --ds-status-incomplete-surface: var(--p-color-white);
+  --ds-status-incomplete-text: var(--p-color-black);
+  --ds-action-primary: var(--ds-role-ink);
+  --ds-action-primary-hover: var(--p-color-black);
+  --ds-action-on-primary: var(--ds-role-ground);
+  --ds-action-cta: var(--ds-role-accent);
+  --ds-action-cta-hover: var(--p-color-black);
+  --ds-action-on-cta: var(--p-color-white);
+  --ds-progress-brand-fill: var(--ds-role-accent);
+}
+
+@media print {
+  :root,
+  [data-theme] {
+    color-scheme: light;
+    --ds-role-ground: var(--p-color-white);
+    --ds-role-ink: var(--p-color-black);
+    --ds-role-muted: var(--p-color-black);
+    --ds-role-accent: var(--p-color-black);
+    --ds-role-bloom: var(--p-color-black);
+    --ds-role-rule: var(--p-color-black);
+    --ds-role-focus: var(--p-color-black);
+    --ds-role-mark: var(--p-color-black);
+    --ds-heading-variation: normal;
+    --ds-display-width: 50;
+    --ds-display-weight: 700;
+    --ds-display-letter-spacing: -0.035em;
+    --ds-surface-page: var(--ds-role-ground);
+    --ds-surface-raised: var(--p-color-white);
+    --ds-surface-card-alt: var(--p-color-white);
+    --ds-surface-chrome: var(--p-color-white);
+    --ds-surface-nav-active: var(--p-color-white);
+    --ds-surface-chrome-hover: var(--p-color-white);
+    --ds-surface-sunken: var(--p-color-white);
+    --ds-surface-hover: var(--p-color-white);
+    --ds-surface-brand-subtle: var(--p-color-white);
+    --ds-surface-input: var(--p-color-white);
+    --ds-surface-muted: var(--p-color-white);
+    --ds-surface-deep: var(--p-color-black);
+    --ds-surface-overlay: var(--p-color-overlay-scrim);
+    --ds-text-default: var(--ds-role-ink);
+    --ds-text-body: var(--p-color-black);
+    --ds-text-subtle: var(--ds-role-muted);
+    --ds-text-muted: var(--p-color-black);
+    --ds-text-disabled: var(--p-color-black);
+    --ds-text-heading: var(--ds-role-ink);
+    --ds-text-on-chrome: var(--p-color-black);
+    --ds-text-link: var(--ds-role-accent);
+    --ds-text-link-on-tint: var(--p-color-black);
+    --ds-border-default: var(--ds-role-rule);
+    --ds-border-divider: var(--ds-role-rule);
+    --ds-border-focus: var(--ds-role-focus);
+    --ds-border-strong: var(--p-color-black);
+    --ds-border-brand-subtle: var(--p-color-black);
+    --ds-border-warning: var(--p-color-black);
+    --ds-border-input: var(--p-color-black);
+    --ds-status-success-surface: var(--p-color-white);
+    --ds-status-success-subtle: var(--p-color-white);
+    --ds-status-success-emphasis: var(--p-color-black);
+    --ds-status-success-text: var(--p-color-black);
+    --ds-status-success-base: var(--p-color-black);
+    --ds-status-warning-surface: var(--p-color-white);
+    --ds-status-warning-emphasis: var(--p-color-black);
+    --ds-status-warning-text: var(--p-color-black);
+    --ds-status-warning-base: var(--p-color-black);
+    --ds-status-error-surface: var(--p-color-white);
+    --ds-status-error-text: var(--p-color-black);
+    --ds-status-error-base: var(--p-color-black);
+    --ds-status-info-surface: var(--p-color-white);
+    --ds-status-info-text: var(--p-color-black);
+    --ds-status-info-base: var(--p-color-black);
+    --ds-status-review-surface: var(--p-color-white);
+    --ds-status-review-text: var(--p-color-black);
+    --ds-status-review-surface-hover: var(--p-color-white);
+    --ds-status-hold-surface: var(--p-color-white);
+    --ds-status-hold-text: var(--p-color-black);
+    --ds-status-pending-surface: var(--p-color-white);
+    --ds-status-pending-text: var(--p-color-black);
+    --ds-status-incomplete-surface: var(--p-color-white);
+    --ds-status-incomplete-text: var(--p-color-black);
+    --ds-action-primary: var(--ds-role-ink);
+    --ds-action-primary-hover: var(--p-color-black);
+    --ds-action-on-primary: var(--ds-role-ground);
+    --ds-action-cta: var(--ds-role-accent);
+    --ds-action-cta-hover: var(--p-color-black);
+    --ds-action-on-cta: var(--p-color-white);
+    --ds-progress-brand-fill: var(--ds-role-accent);
+  }
+}
+
+:root {
+  --ds-font-sans: var(--p-font-family-sans);
+  --ds-font-display: var(--p-font-family-display);
+  --ds-radius-control: var(--p-radius-control, var(--p-radius-md));
+  --ds-radius-button: var(--p-radius-button, var(--ds-radius-control));
+  --ds-radius-container: var(--aud-radius-container, var(--p-radius-xl));
+  --ds-heading-font: var(--aud-text-h1-font-family, var(--p-font-family-display));
+  --ds-heading-weight: var(--aud-text-h1-font-weight, var(--p-font-weight-display));
+  --ds-duration: var(--p-motion-duration-fast);
+  --ds-ease: var(--p-motion-easing-standard);
+  --ds-shadow-raised: var(--p-shadow-raised, 0 1px 2px rgba(16, 24, 16, 0.06), 0 1px 3px rgba(16, 24, 16, 0.08));
+  --ds-shadow-overlay: var(--p-shadow-overlay, 0 12px 32px rgba(16, 24, 16, 0.18));
+}
+
+</style>
+<style>
+/* ---- Page tokens: discipline colors, built from JL primitives ---- */
+:root, [data-theme="light"], [data-theme="daylight"]{
+  --d-ia:var(--p-color-green-700);      --d-ia-fill:var(--p-color-greenery);
+  --d-st:var(--p-color-violet-600);     --d-st-fill:var(--p-color-violet-400);
+  --d-en:var(--p-color-slate-500);      --d-en-fill:var(--p-color-slate-300);
+  --d-ui:var(--p-color-raspberry-700);  --d-ui-fill:var(--p-color-pink-300);
+  --d-pd:var(--p-color-amber-700);      --d-pd-fill:var(--p-color-amber-300);
+  --venn-fill-opacity:.2; --venn-blend:multiply;
+  --title-grad:linear-gradient(90deg,var(--p-color-violet-600),var(--p-color-raspberry-700));
+}
+@media (prefers-color-scheme: dark){
+  :root:not(:is([data-theme="light"],[data-theme="daylight"])){
+    --d-ia:var(--p-color-green-300); --d-st:var(--p-color-violet-400); --d-en:var(--p-color-slate-300);
+    --d-ui:var(--p-color-pink-300);  --d-pd:var(--p-color-amber-300);
+    --venn-fill-opacity:.13; --venn-blend:screen;
+    --title-grad:linear-gradient(90deg,var(--p-color-violet-400),var(--p-color-pink-300));
+  }
+}
+[data-theme="dark"],[data-theme="night"]{
+  --d-ia:var(--p-color-green-300); --d-st:var(--p-color-violet-400); --d-en:var(--p-color-slate-300);
+  --d-ui:var(--p-color-pink-300);  --d-pd:var(--p-color-amber-300);
+  --venn-fill-opacity:.13; --venn-blend:screen;
+  --title-grad:linear-gradient(90deg,var(--p-color-violet-400),var(--p-color-pink-300));
+}
+
+/* ---- JL components used here (from the JL design system v0.6.0) ---- */
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--ds-font-sans);color:var(--ds-text-default);background:var(--ds-surface-page);
+  line-height:var(--p-line-height-normal);-webkit-font-smoothing:antialiased;font-size:var(--p-font-size-400)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ds-border-focus);outline-offset:2px}
+.eyebrow{font-family:var(--ds-font-sans);font-size:var(--p-font-size-100);font-weight:var(--p-font-weight-semibold);
+  letter-spacing:.08em;text-transform:uppercase;color:var(--ds-text-subtle);margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--p-space-100);min-height:40px;
+  padding:var(--p-space-100) var(--p-space-400);font:var(--p-font-weight-medium) var(--p-font-size-400)/1.2 var(--ds-font-sans);
+  color:var(--ds-text-link);background:var(--ds-surface-raised);border:1px solid var(--ds-border-focus);
+  border-radius:var(--ds-radius-button);cursor:pointer;text-decoration:none;
+  transition:background var(--ds-duration) var(--ds-ease),color var(--ds-duration) var(--ds-ease),border-color var(--ds-duration) var(--ds-ease)}
+.btn:hover{background:var(--ds-surface-brand-subtle)}
+.btn--sm{min-height:32px;padding:var(--p-space-50) var(--p-space-200);font-size:var(--p-font-size-300)}
+.btn[aria-pressed="true"],.btn--pri{background:var(--ds-action-primary);border-color:var(--ds-action-primary);color:var(--ds-action-on-primary)}
+.btn[aria-pressed="true"]:hover{background:var(--ds-action-primary-hover);border-color:var(--ds-action-primary-hover)}
+.switcher{display:inline-flex;gap:2px;padding:3px;flex-wrap:wrap;background:var(--c-segmented-container-bg);border-radius:var(--ds-radius-control)}
+.switcher button{font:var(--p-font-weight-medium) var(--p-font-size-300)/1.2 var(--ds-font-sans);padding:var(--p-space-75) var(--p-space-200);
+  border:0;border-radius:var(--p-radius-sm);background:transparent;color:var(--c-segmented-inactive-text);cursor:pointer}
+.switcher button:hover{color:var(--c-segmented-active-text)}
+.switcher button[aria-pressed="true"]{background:var(--c-segmented-active-bg);color:var(--c-segmented-active-text);box-shadow:var(--ds-shadow-raised)}
+.ktag{display:inline-flex;gap:var(--p-space-75);align-items:center;padding:2px 10px;border-radius:var(--p-radius-full);
+  border:1px solid var(--ds-border-default);font-size:var(--p-font-size-200);color:var(--ds-text-body);background:var(--ds-surface-raised)}
+button.ktag{cursor:pointer;transition:border-color var(--ds-duration) var(--ds-ease),background var(--ds-duration) var(--ds-ease)}
+button.ktag:hover{border-color:var(--ds-border-focus);background:var(--ds-surface-hover)}
+.panel,.stat{background:var(--ds-surface-raised);border:1px solid var(--ds-border-default);border-radius:var(--ds-radius-container)}
+.stat{display:flex;flex-direction:column;padding:var(--p-space-300);gap:var(--p-space-25)}
+.stat .v{font-family:var(--ds-heading-font);font-weight:var(--ds-heading-weight);font-size:var(--p-font-size-700);line-height:1.1;color:var(--ds-text-heading)}
+.stat .s{font-size:var(--p-font-size-300);color:var(--ds-text-subtle)}
+.ds-h{font-family:var(--ds-heading-font);font-weight:var(--ds-heading-weight);color:var(--ds-text-heading);
+  letter-spacing:var(--ds-display-letter-spacing);font-variation-settings:var(--ds-heading-variation)}
+
+/* ---- Layout ---- */
+.wrap{max-width:var(--p-layout-max-width);margin:0 auto;padding:var(--p-space-700) var(--p-space-500) var(--p-space-800)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:var(--p-space-300);margin-bottom:var(--p-space-500)}
+header h1{font-size:clamp(2.1rem,4.4vw,var(--p-font-size-900));line-height:var(--p-line-height-tight);margin:var(--p-space-100) 0 var(--p-space-300)}
+header h1 .grad{background:var(--title-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+header .lede{max-width:760px;color:var(--ds-text-body);font-size:var(--p-font-size-500);margin:0}
+.section-label{display:flex;align-items:baseline;justify-content:space-between;gap:var(--p-space-200);margin:var(--p-space-700) 0 var(--p-space-200)}
+
+.phases{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--p-space-100);list-style:none;padding:0;margin:0}
+.phase{position:relative;text-align:left;width:100%;height:100%;cursor:pointer;padding:var(--p-space-200) var(--p-space-300);
+  background:var(--ds-surface-raised);border:1px solid var(--ds-border-default);border-radius:var(--ds-radius-container);
+  transition:border-color var(--ds-duration) var(--ds-ease),background var(--ds-duration) var(--ds-ease)}
+.phase:hover{border-color:var(--ds-border-focus)}
+.phase[aria-pressed="true"]{background:var(--ds-action-primary);border-color:var(--ds-action-primary);color:var(--ds-action-on-primary)}
+.phase[aria-pressed="true"] .p-desc,.phase[aria-pressed="true"] .p-num,.phase[aria-pressed="true"] .p-count{color:var(--ds-action-on-primary);opacity:.85}
+.p-num{font-size:var(--p-font-size-100);font-weight:var(--p-font-weight-bold);color:var(--ds-text-subtle);letter-spacing:.08em}
+.p-name{display:block;font-family:var(--ds-heading-font);font-weight:var(--ds-heading-weight);font-size:var(--p-font-size-500);margin:2px 0}
+.p-desc{display:block;font-size:var(--p-font-size-300);color:var(--ds-text-subtle);line-height:1.35}
+.p-count{position:absolute;top:var(--p-space-200);right:var(--p-space-300);font-size:var(--p-font-size-100);font-weight:var(--p-font-weight-bold);color:var(--ds-text-subtle)}
+
+.main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:var(--p-space-500);margin-top:var(--p-space-400);align-items:start}
+.stage{padding:var(--p-space-100);position:relative}
+.toolbar{display:flex;gap:var(--p-space-100);align-items:center;justify-content:space-between;padding:var(--p-space-100) var(--p-space-100) 0}
+.toolbar [hidden]{display:none}
+svg#venn{display:block;width:100%;height:auto;max-height:88vh;margin:0 auto}
+.circle{mix-blend-mode:var(--venn-blend);fill-opacity:var(--venn-fill-opacity);transition:opacity var(--ds-duration) var(--ds-ease)}
+.disc-label{cursor:pointer}
+.disc-label text{font-family:var(--ds-heading-font);font-weight:var(--ds-heading-weight);font-size:26px;letter-spacing:var(--ds-display-letter-spacing)}
+.disc-label:focus{outline:none}
+.disc-label:focus-visible .focus-ring{stroke:var(--ds-border-focus);stroke-width:2;stroke-dasharray:4 3}
+.pd-arc{font-family:var(--ds-font-sans);font-weight:700;font-size:15px;letter-spacing:.22em;cursor:pointer}
+.item{cursor:pointer;transition:opacity var(--ds-duration) var(--ds-ease)}
+.item .dot{fill:var(--ds-text-default);transition:r var(--ds-duration) var(--ds-ease)}
+.item text{font-family:var(--ds-font-sans);font-size:13.5px;font-weight:700;fill:var(--ds-text-default);
+  paint-order:stroke;stroke:var(--ds-surface-raised);stroke-width:3.4px;stroke-linejoin:round}
+.item:hover .dot,.item:focus .dot{r:7}
+.item:focus{outline:none}
+.item .ring{fill:none;stroke:var(--ds-border-focus);stroke-width:2;opacity:0}
+.item:focus-visible .ring,.item.selected .ring{opacity:1}
+.item.hit .dot{fill:var(--ds-role-mark);stroke:var(--ds-text-default);stroke-width:2}
+.dim{opacity:.14}
+.circle.dim,.outline.dim{opacity:.3}
+
+.side{position:sticky;top:var(--p-space-300);padding:var(--p-space-500);min-height:200px}
+.side h2{font-size:var(--p-font-size-700);line-height:1.15;margin:var(--p-space-75) 0 var(--p-space-200)}
+.side p{margin:0 0 var(--p-space-300);color:var(--ds-text-body)}
+.side h3{font-family:var(--ds-font-sans);font-size:var(--p-font-size-100);letter-spacing:.08em;text-transform:uppercase;color:var(--ds-text-subtle);margin:var(--p-space-400) 0 var(--p-space-100)}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.tags{display:flex;flex-wrap:wrap;gap:var(--p-space-75);margin:0;padding:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:var(--p-space-200);margin:var(--p-space-300) 0 var(--p-space-100)}
+.how{margin:0;padding-left:var(--p-space-400);color:var(--ds-text-body)}
+.how li{margin:var(--p-space-50) 0}
+.bars{list-style:none;margin:0;padding:0}
+.bars li{display:grid;grid-template-columns:190px 1fr 24px;gap:var(--p-space-100);align-items:center;font-size:var(--p-font-size-300);margin:var(--p-space-75) 0}
+.bars .lab{display:flex;gap:var(--p-space-100);align-items:center}
+.bar{height:var(--p-progress-height-thin);border-radius:var(--p-radius-full);background:var(--ds-surface-sunken);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:var(--p-radius-full)}
+.ilist{list-style:none;padding:0;margin:0;columns:2;column-gap:var(--p-space-300)}
+.ilist li{break-inside:avoid;margin:0 0 var(--p-space-50)}
+.ilist button{border:0;background:none;padding:2px 0;text-align:left;cursor:pointer;color:var(--ds-text-link);
+  font-size:var(--p-font-size-300);text-decoration:underline;text-underline-offset:3px}
+.ilist button:hover{text-decoration-thickness:2px}
+.collabs{display:flex;flex-wrap:wrap;gap:var(--p-space-100)}
+.collabs .n{opacity:.7;font-weight:400}
+
+.listview{padding:var(--p-space-100) var(--p-space-100) var(--p-space-200);overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:var(--p-font-size-300)}
+th,td{text-align:left;padding:var(--p-space-200);border-bottom:1px solid var(--ds-border-divider);vertical-align:top}
+th{font-size:var(--p-font-size-100);letter-spacing:.08em;text-transform:uppercase;color:var(--ds-text-subtle);background:var(--ds-surface-raised)}
+td .sub{color:var(--ds-text-subtle)}
+td .ktag{font-size:var(--p-font-size-100)}
+tr.dim{opacity:.3}
+footer{margin-top:var(--p-space-700);color:var(--ds-text-subtle);font-size:var(--p-font-size-300);display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--p-space-100)}
+kbd{font-family:var(--ds-font-sans);border:1px solid var(--ds-border-strong);border-radius:var(--p-radius-sm);padding:0 5px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+@media (max-width:960px){
+  .main{grid-template-columns:1fr}
+  .side{position:static}
+  .phases{grid-template-columns:repeat(5,minmax(160px,1fr));overflow-x:auto;padding-bottom:4px}
+  .bars li{grid-template-columns:140px 1fr 24px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <p class="eyebrow">Interactive infographic</p>
+    <div class="switcher" role="group" aria-label="Theme">
+      <button type="button" data-theme-set="daylight" aria-pressed="false">Daylight</button>
+      <button type="button" data-theme-set="night" aria-pressed="false">Night</button>
+    </div>
+  </div>
+  <header>
+    <h1 class="ds-h">Anatomy of a <span class="grad">UX Unicorn</span></h1>
+    <p class="lede">One role, five overlapping disciplines. Each dot is a deliverable or practice, placed where the disciplines that own it overlap. Filter by design-thinking phase or by who you collaborate with, or select anything for details.</p>
+  </header>
+
+  <div class="section-label"><h2 class="eyebrow" id="phases-h">Design thinking process</h2></div>
+  <ol class="phases" id="phases" aria-labelledby="phases-h"></ol>
+
+  <div class="main">
+    <section class="stage panel" aria-label="Disciplines diagram">
+      <div class="toolbar">
+        <div class="switcher" role="group" aria-label="View">
+          <button type="button" id="btn-diagram" aria-pressed="true">Diagram</button>
+          <button type="button" id="btn-list" aria-pressed="false">List</button>
+        </div>
+        <button type="button" class="btn btn--sm" id="clear" hidden>Clear selection</button>
+      </div>
+      <svg id="venn" viewBox="-410 -462 820 924" role="group" aria-label="Venn diagram of five UX disciplines and their deliverables"></svg>
+      <div class="listview" id="listview" hidden></div>
+    </section>
+    <aside class="panel side" id="panel" aria-live="polite"></aside>
+  </div>
+
+  <div class="section-label"><h2 class="eyebrow" id="collab-h">Who you collaborate with</h2></div>
+  <div class="collabs" id="collabs" role="group" aria-labelledby="collab-h"></div>
+
+  <footer>
+    <span>Designed by Jessie Lacey</span>
+    <span>Tip: press <kbd>Esc</kbd> to clear a selection</span>
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   DATA — edit here. Everything else is generated from it.
+   sets:   which disciplines own the item (decides where it sits)
+   phases: design-thinking phases it belongs to
+   with:   collaborator ids
+   ============================================================ */
+const PHASES = [
+  {id:'empathize', name:'Empathize', desc:'Learn about your users.'},
+  {id:'define',    name:'Define',    desc:'Identify problems and user needs.'},
+  {id:'ideate',    name:'Ideate',    desc:'Generate ideas to solve the problems.'},
+  {id:'prototype', name:'Prototype', desc:'Create mockups and, eventually, the final product.'},
+  {id:'test',      name:'Test',      desc:'Test designs with users to improve them.'}
+];
+
+const COLLABS = {
+  users:'Users & customers', stakeholders:'Leadership & stakeholders', pm:'Product managers',
+  eng:'Developers & engineers', research:'UX researchers', content:'Content & copy',
+  brand:'Marketing & brand', qa:'QA testers', data:'Data & analytics',
+  a11y:'Accessibility specialists', sme:'Subject-matter experts', support:'Support & service teams'
+};
+
+const DISC = {
+  ia:{name:'Information Architecture', lines:['Information','Architecture'], color:'var(--d-ia)', fill:'var(--d-ia-fill)',
+      what:'Organizes and labels content so people can find what they need and always know where they are.',
+      collab:['content','sme','pm','eng','research','users']},
+  st:{name:'UX Strategy', lines:['UX','Strategy'], color:'var(--d-st)', fill:'var(--d-st-fill)',
+      what:'Connects user needs to business goals: discovers the real problem, frames it, and charts where the experience should go.',
+      collab:['stakeholders','pm','research','users','support','data','brand']},
+  en:{name:'UX Engineer', lines:['UX','Engineer'], color:'var(--d-en)', fill:'var(--d-en-fill)',
+      what:'Bridges design and code: turns decisions into prototypes, systems and deliverables engineers can build from.',
+      collab:['eng','qa','pm','a11y','brand']},
+  ui:{name:'UI Design', lines:['UI','Design'], color:'var(--d-ui)', fill:'var(--d-ui-fill)',
+      what:'Shapes what people see and touch: visual language, hierarchy, interaction and content at the screen level.',
+      collab:['brand','content','eng','a11y','users']},
+  pd:{name:'Product Design', lines:['Product Design'], color:'var(--d-pd)', fill:'var(--d-pd-fill)',
+      what:'The hub. Owns the end-to-end product experience over time: what gets built, in what order, and whether it is working.',
+      collab:['pm','eng','data','stakeholders','qa','support']}
+};
+
+const ITEMS = [
+  // Information Architecture
+  {n:'Sitemaps', sets:['ia'], phases:['define','ideate'], d:'A map of every page or screen and how they relate.', with:['pm','content','sme','eng']},
+  {n:'Information hierarchy', sets:['ia'], phases:['define','ideate'], d:'Ordering content by importance and user need.', with:['content','stakeholders','sme']},
+  {n:'Taxonomy & labeling', sets:['ia'], phases:['define','ideate'], d:'Naming and categorizing things so people can find them.', with:['content','sme','users']},
+  {n:'Navigation', sets:['ia','ui'], phases:['ideate','prototype'], d:'Menus and wayfinding: the structure people move through.', with:['eng','content','users']},
+  {n:'Content design', sets:['ui'], phases:['ideate','prototype'], d:'Words and content structure that help people act.', with:['content','brand','sme']},
+  {n:'User flows', sets:['ia','pd'], phases:['define','ideate'], d:'Step-by-step paths through a task, including edge cases.', with:['pm','eng']},
+  {n:'Card sorting & tree testing', sets:['ia','st'], phases:['empathize','test'], d:'Research that checks your structure against users\u2019 mental models.', with:['users','research']},
+  {n:'Wireframes', sets:['ia','ui','pd'], phases:['ideate','prototype'], d:'Low-fidelity layouts to agree on structure before visual polish.', with:['pm','eng','stakeholders']},
+  // UX Strategy
+  {n:'Research & discovery', sets:['st'], phases:['empathize'], d:'Interviews, surveys, analytics review and contextual inquiry.', with:['users','research','support','data']},
+  {n:'Personas', sets:['st'], phases:['empathize','define'], d:'Research-grounded archetypes of who you are designing for.', with:['users','research','brand']},
+  {n:'User journeys', sets:['st'], phases:['empathize','define'], d:'The experience across touchpoints, with emotions and pain points.', with:['users','support','stakeholders']},
+  {n:'Competitive analysis', sets:['st'], phases:['empathize'], d:'How others solve the same problem, and where the gaps are.', with:['pm','brand']},
+  {n:'Service blueprints', sets:['st'], phases:['define'], d:'The behind-the-scenes people and processes that power the experience.', with:['stakeholders','sme','support']},
+  {n:'Stakeholder workshops', sets:['st'], phases:['define','ideate'], d:'Facilitated sessions that align goals, constraints and priorities.', with:['stakeholders','pm']},
+  {n:'Define problems', sets:['st','en'], phases:['define'], d:'Problem statements and \u201chow might we\u201d framing, checked against technical constraints.', with:['stakeholders','pm','eng']},
+  {n:'User stories', sets:['st','pd'], phases:['define'], d:'Needs written as \u201cAs a\u2026, I want\u2026, so that\u2026\u201d.', with:['pm','eng']},
+  {n:'Full lifecycle mapping', sets:['st','pd'], phases:['empathize','define'], d:'The whole relationship, from first touch to long-term use.', with:['stakeholders','brand','support']},
+  {n:'Product roadmaps', sets:['st','pd'], phases:['define','ideate'], d:'Sequencing what gets built, when, and why.', with:['pm','stakeholders','eng']},
+  {n:'Success metrics', sets:['st','pd'], phases:['define','test'], d:'KPIs and UX measures that define what \u201cbetter\u201d means.', with:['data','pm','stakeholders']},
+  // UX Engineer
+  {n:'Prototypes', sets:['en'], phases:['prototype','test'], d:'Clickable or coded models used to test ideas quickly.', with:['eng','users']},
+  {n:'Component libraries', sets:['en'], phases:['prototype'], d:'Reusable, coded UI building blocks.', with:['eng','qa']},
+  {n:'Package design deliverables', sets:['en'], phases:['prototype'], d:'Specs, annotations and assets packaged for development handoff.', with:['eng','qa','pm']},
+  {n:'Front-end code', sets:['en'], phases:['prototype'], d:'HTML, CSS and JS that close the gap between design and build.', with:['eng']},
+  {n:'Product documentation', sets:['en','pd'], phases:['prototype','test'], d:'Living docs on how features work and why decisions were made.', with:['pm','eng','support']},
+  {n:'Design QA', sets:['en','pd'], phases:['test'], d:'Reviewing builds against the design and acceptance criteria.', with:['qa','eng']},
+  {n:'Design systems', sets:['en','ui'], phases:['prototype'], d:'Shared tokens, components, patterns and the governance around them.', with:['eng','brand','a11y']},
+  {n:'Design tokens', sets:['en','ui'], phases:['prototype'], d:'Color, type and spacing values shared by design and code.', with:['eng','brand']},
+  // Product Design
+  {n:'Iterative feature updates', sets:['pd'], phases:['prototype','test'], d:'Shipping, measuring and refining in cycles.', with:['pm','eng','data']},
+  {n:'Usability', sets:['pd','ui'], phases:['test'], d:'How easily people complete tasks, proven through usability testing.', with:['users','research']},
+  {n:'Accessibility', sets:['pd','ui','en'], phases:['define','prototype','test'], d:'WCAG conformance, inclusive patterns and assistive-tech testing.', with:['a11y','eng','qa','users']},
+  // UI
+  {n:'Visual design', sets:['ui'], phases:['ideate','prototype'], d:'Color, type, layout and imagery that carry the brand.', with:['brand']},
+  {n:'Visual hierarchy', sets:['ui'], phases:['ideate','prototype'], d:'Using size, contrast and spacing to guide the eye.', with:['brand','content']},
+  {n:'Interaction design', sets:['ui'], phases:['ideate','prototype'], d:'How elements respond, change state and give feedback.', with:['eng','users']},
+  {n:'Style guides', sets:['ui'], phases:['prototype'], d:'Rules for applying the visual language consistently.', with:['brand']},
+  {n:'Assets', sets:['ui'], phases:['prototype'], d:'Icons, illustrations and imagery, production-ready.', with:['brand','eng']},
+  {n:'Motion & micro\u00adinteractions', sets:['ui'], phases:['prototype'], d:'Small animations that explain change and add delight.', with:['eng','brand']}
+];
+
+/* ============================================================
+   GEOMETRY — Product Design is the hub; the other four ring it.
+   Adjacent outer circles overlap; opposite ones do not.
+   ============================================================ */
+const SVGNS='http://www.w3.org/2000/svg';
+const D=250, A=D/Math.SQRT2, R=215, R0=165;
+const GEO = {
+  ia:{cx:-A,cy:-A,r:R}, st:{cx:A,cy:-A,r:R}, en:{cx:A,cy:A,r:R}, ui:{cx:-A,cy:A,r:R}, pd:{cx:0,cy:0,r:R0}
+};
+const KEYS=['ia','st','en','ui','pd'];
+const LABEL_POS = {ia:[-A,-A-R-30], st:[A,-A-R-30], en:[A,A+R+40], ui:[-A,A+R+40]};
+
+function inside(k,x,y){const g=GEO[k];return Math.hypot(x-g.cx,y-g.cy)<g.r}
+function regionKey(x,y){return KEYS.filter(k=>inside(k,x,y)).sort().join('|')}
+function margin(x,y){let m=1e9;for(const k of KEYS){const g=GEO[k];m=Math.min(m,Math.abs(Math.hypot(x-g.cx,y-g.cy)-g.r))}return m}
+
+function wrap(t,max=14){const w=t.replace(/\u00ad/g,'\u00ad').split(' ');const lines=[];let cur='';
+  for(const word of w){ if((cur+' '+word).trim().length>max && cur){lines.push(cur);cur=word}else{cur=(cur+' '+word).trim()} }
+  if(cur)lines.push(cur);
+  // split soft hyphens if a line is too long
+  return lines.flatMap(l=>l.length>max&&l.includes('\u00ad')?l.split('\u00ad').map((p,i,a)=>i<a.length-1?p+'-':p):[l.replace(/\u00ad/g,'')]);}
+
+// exclusion zones: corner labels + the curved "PRODUCT DESIGN" title
+const EXCL_RECTS = Object.values(LABEL_POS).map(([x,y])=>({x:x-150,y:y-40,w:300,h:70}));
+function excluded(x,y){
+  if(Math.abs(x)>402||Math.abs(y)>452) return true;
+  for(const r of EXCL_RECTS){ if(x>r.x&&x<r.x+r.w&&y>r.y&&y<r.y+r.h) return true; }
+  const dd=Math.hypot(x,y), ang=Math.atan2(y,x)*180/Math.PI;
+  if(dd>126&&dd<172&&ang>-142&&ang<-38) return true;
+  return false;
+}
+
+function layout(){
+  const CW=7.2, LH=15;
+  ITEMS.forEach(it=>{ it.lines=wrap(it.n); it.w=Math.max(...it.lines.map(l=>l.length))*CW+4; it.h=it.lines.length*LH; it.key=[...it.sets].sort().join('|'); });
+  // candidate grid per region
+  const STEP=5, cand={};
+  for(let x=-540;x<=540;x+=STEP)for(let y=-540;y<=540;y+=STEP){
+    const k=regionKey(x,y); if(!k) continue; (cand[k]=cand[k]||[]).push([x,y]);
+  }
+  const placed=[];
+  const order=[...ITEMS].sort((a,b)=>(cand[a.key]||[]).length-(cand[b.key]||[]).length);
+  for(const it of order){
+    const pts=cand[it.key]; if(!pts){console.warn('No region for',it.n);it.x=0;it.y=0;continue}
+    let best=null,bs=-1e12;
+    for(const [x,y] of pts){
+      if(excluded(x,y)) continue;
+      const bx=x-it.w/2, by=y-7, bw=it.w, bh=it.h+15;
+      // label-box samples in the right region?
+      const samples=[[bx,by],[bx+bw,by],[bx,by+bh],[bx+bw,by+bh],[x,by+bh],[bx,y+8],[bx+bw,y+8]];
+      let ok=0, ex=0;
+      for(const [sx,sy] of samples){ if(regionKey(sx,sy)===it.key) ok++; if(excluded(sx,sy)) ex++; }
+      let ov=0, near=1e9;
+      for(const p of placed){
+        const ix=Math.max(0,Math.min(bx+bw,p.bx+p.bw)-Math.max(bx,p.bx)+6);
+        const iy=Math.max(0,Math.min(by+bh,p.by+p.bh)-Math.max(by,p.by)+6);
+        ov+=ix*iy;
+        if(p.key===it.key) near=Math.min(near,Math.hypot(x-p.x,y-p.y));
+      }
+      const mg=margin(x,y);
+      const s= ok*30 - ex*200 + Math.min(mg,28)*2.2 - (mg<11?150:0) - ov*1.2 + Math.min(near,90)*0.5 - Math.hypot(x,y)*0.004;
+      if(s>bs){bs=s;best={x,y,bx,by,bw,bh}}
+    }
+    Object.assign(it,best); placed.push({...best,key:it.key});
+  }
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+const svg=document.getElementById('venn');
+function el(tag,attrs={},parent){const e=document.createElementNS(SVGNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+
+function renderSVG(){
+  const defs=el('defs',{},svg);
+  const ra=150, a1=-150*Math.PI/180, a2=-30*Math.PI/180;
+  el('path',{id:'pdArc',d:`M ${ra*Math.cos(a1)} ${ra*Math.sin(a1)} A ${ra} ${ra} 0 0 1 ${ra*Math.cos(a2)} ${ra*Math.sin(a2)}`},defs);
+
+  const gC=el('g',{'aria-hidden':'true'},svg);
+  const gO=el('g',{'aria-hidden':'true'},svg);
+  for(const k of ['ia','st','en','ui','pd']){
+    const g=GEO[k], c=DISC[k].color;
+    el('circle',{class:'circle',id:'c-'+k,cx:g.cx,cy:g.cy,r:g.r,style:`fill:${DISC[k].fill}`},gC);
+    el('circle',{class:'outline',id:'o-'+k,cx:g.cx,cy:g.cy,r:g.r,style:`fill:none;stroke:${c};stroke-width:2.5`},gO);
+  }
+  // Corner labels
+  for(const [k,[x,y]] of Object.entries(LABEL_POS)){
+    const d=DISC[k]; d.lines=[d.name];
+    const g=el('g',{class:'disc-label','data-disc':k,tabindex:0,role:'button','aria-label':d.name+' — show details'},svg);
+    el('rect',{class:'focus-ring',x:x-150,y:y-26,width:300,height:40,rx:10,fill:'transparent',stroke:'none'},g);
+    const t=el('text',{x,y:y+2,'text-anchor':'middle',style:`fill:${d.color}`},g);
+    d.lines.forEach((l,i)=>{const ts=el('tspan',{x,dy:i?26:0},t);ts.textContent=l});
+  }
+  // PD curved label
+  const pdg=el('g',{class:'disc-label','data-disc':'pd',tabindex:0,role:'button','aria-label':'Product Design — show details'},svg);
+  const pt=el('text',{class:'pd-arc',style:`fill:${DISC.pd.color}`},pdg);
+  const tp=el('textPath',{href:'#pdArc',startOffset:'50%','text-anchor':'middle'},pt); tp.textContent='PRODUCT DESIGN';
+
+  // Items
+  const gI=el('g',{},svg);
+  ITEMS.forEach((it,i)=>{
+    const names=it.sets.map(s=>DISC[s].name).join(', ');
+    const g=el('g',{class:'item','data-i':i,tabindex:0,role:'button','aria-label':`${it.n}. ${names}.`},gI);
+    el('title',{},g).textContent=`${it.n} — ${names}`;
+    el('circle',{class:'ring',cx:it.x,cy:it.y,r:11},g);
+    el('circle',{class:'dot',cx:it.x,cy:it.y,r:5},g);
+    const t=el('text',{x:it.x,y:it.y+20,'text-anchor':'middle'},g);
+    it.lines.forEach((l,j)=>{const ts=el('tspan',{x:it.x,dy:j?15:0},t);ts.textContent=l});
+    it.g=g;
+  });
+}
+
+function sw(k){return `<span class="swatch" style="background:${DISC[k].color}"></span>`}
+function discTag(k){return `<button type="button" class="ktag" data-go-disc="${k}">${sw(k)}${DISC[k].name}</button>`}
+function phaseTag(p){const ph=PHASES.find(x=>x.id===p);return `<button type="button" class="ktag" data-go-phase="${p}">${ph.name}</button>`}
+function collabTag(c){return `<button type="button" class="ktag" data-go-collab="${c}">${COLLABS[c]}</button>`}
+function itemList(items){return `<ul class="ilist">${items.map(it=>`<li><button type="button" data-go-item="${ITEMS.indexOf(it)}">${it.n}</button></li>`).join('')}</ul>`}
+
+function renderPhases(){
+  const ol=document.getElementById('phases');
+  ol.innerHTML=PHASES.map((p,i)=>{const n=ITEMS.filter(it=>it.phases.includes(p.id)).length;
+    return `<li><button type="button" class="phase" data-phase="${p.id}" aria-pressed="false"><span class="p-num">0${i+1}</span><span class="p-count">${n} items</span><span class="p-name">${p.name}</span><span class="p-desc">${p.desc}</span></button></li>`}).join('');
+}
+function renderCollabs(){
+  const box=document.getElementById('collabs');
+  box.innerHTML=Object.entries(COLLABS).map(([id,name])=>{const n=ITEMS.filter(it=>it.with.includes(id)).length;
+    return `<button type="button" class="btn btn--sm" data-collab="${id}" aria-pressed="false">${name}<span class="n">${n}</span></button>`}).join('');
+}
+function renderList(){
+  const rows=ITEMS.map((it,i)=>`<tr data-row="${i}"><td><b>${it.n.replace(/\u00ad/g,"")}</b><br><span class="sub">${it.d}</span></td>
+    <td><div class="tags">${it.sets.map(discTag).join('')}</div></td>
+    <td><div class="tags">${it.phases.map(phaseTag).join('')}</div></td>
+    <td><div class="tags">${it.with.map(collabTag).join('')}</div></td></tr>`).join('');
+  document.getElementById('listview').innerHTML=`<table><caption class="sr-only">All deliverables with their disciplines, phases and collaborators</caption>
+    <thead><tr><th scope="col">Deliverable / practice</th><th scope="col">Disciplines</th><th scope="col">Phase</th><th scope="col">Collaborate with</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+/* ============================================================
+   STATE & PANEL
+   ============================================================ */
+let focus=null; // {type,id}
+const panel=document.getElementById('panel');
+
+function matchSet(){
+  if(!focus) return null;
+  const {type,id}=focus;
+  if(type==='phase') return ITEMS.filter(it=>it.phases.includes(id));
+  if(type==='collab') return ITEMS.filter(it=>it.with.includes(id));
+  if(type==='disc') return ITEMS.filter(it=>it.sets.includes(id));
+  if(type==='item') return [ITEMS[id]];
+}
+function discsFor(items){return KEYS.filter(k=>items.some(it=>it.sets.includes(k)))}
+
+function apply(){
+  const m=matchSet();
+  ITEMS.forEach((it,i)=>{
+    const on=!m||m.includes(it);
+    it.g.classList.toggle('dim',!on);
+    it.g.classList.toggle('hit',!!m&&on&&focus.type!=='item');
+    it.g.classList.toggle('selected',!!focus&&focus.type==='item'&&focus.id===i);
+    const row=document.querySelector(`tr[data-row="${i}"]`); if(row) row.classList.toggle('dim',!on);
+  });
+  const activeD = !focus?KEYS : focus.type==='disc'?[focus.id] : focus.type==='item'?ITEMS[focus.id].sets : discsFor(m);
+  KEYS.forEach(k=>['c-','o-'].forEach(p=>document.getElementById(p+k).classList.toggle('dim',!activeD.includes(k))));
+  document.querySelectorAll('.phase').forEach(b=>b.setAttribute('aria-pressed',String(focus?.type==='phase'&&focus.id===b.dataset.phase)));
+  document.querySelectorAll('[data-collab]').forEach(b=>b.setAttribute('aria-pressed',String(focus?.type==='collab'&&focus.id===b.dataset.collab)));
+  document.getElementById('clear').hidden=!focus;
+  renderPanel(m);
+}
+
+function bars(items){
+  const counts=KEYS.map(k=>[k,items.filter(it=>it.sets.includes(k)).length]).sort((a,b)=>b[1]-a[1]);
+  const max=Math.max(...counts.map(c=>c[1]),1);
+  return `<ul class="bars">${counts.map(([k,n])=>`<li><span class="lab">${sw(k)}${DISC[k].name}</span><span class="bar"><i style="width:${n/max*100}%;background:${DISC[k].color}"></i></span><span>${n}</span></li>`).join('')}</ul>`;
+}
+
+function renderPanel(m){
+  if(!focus){
+    const overlap=ITEMS.filter(it=>it.sets.length>1).length;
+    panel.innerHTML=`<p class="eyebrow">How to read this</p><h2 class="ds-h">Five disciplines, one role</h2>
+      <p>A UX unicorn moves between all five. Product Design sits at the center because it connects the other four over the life of a product.</p>
+      <div class="stats">
+        <div class="stat"><span class="v">${ITEMS.length}</span><span class="s">deliverables &amp; practices</span></div>
+        <div class="stat"><span class="v">${overlap}</span><span class="s">sit in an overlap</span></div>
+        <div class="stat"><span class="v">${Object.keys(COLLABS).length}</span><span class="s">kinds of collaborators</span></div>
+        <div class="stat"><span class="v">${PHASES.length}</span><span class="s">design-thinking phases</span></div>
+      </div>
+      <h3>Explore</h3>
+      <ul class="how"><li>Select a discipline name to see what it does.</li><li>Select a dot for the deliverable\u2019s phase and partners.</li><li>Pick a phase above or a collaborator below to filter.</li><li>Switch to <b>List</b> for a table view.</li></ul>
+      <h3>Disciplines</h3><div class="tags">${KEYS.map(discTag).join('')}</div>`;
+    return;
+  }
+  const {type,id}=focus;
+  if(type==='disc'){
+    const d=DISC[id], items=m, phases=PHASES.filter(p=>items.some(it=>it.phases.includes(p.id)));
+    const shared=items.filter(it=>it.sets.length>1).length;
+    panel.innerHTML=`<p class="eyebrow">${sw(id)}Discipline</p><h2 class="ds-h">${d.name}</h2><p>${d.what}</p>
+      <h3>Deliverables (${items.length}, ${shared} shared)</h3>${itemList(items)}
+      <h3>Collaborates with</h3><div class="tags">${d.collab.map(collabTag).join('')}</div>
+      <h3>Most active in</h3><div class="tags">${phases.map(p=>phaseTag(p.id)).join('')}</div>`;
+  } else if(type==='item'){
+    const it=ITEMS[id];
+    panel.innerHTML=`<p class="eyebrow">${it.sets.length>1?'Shared deliverable':'Deliverable'}</p><h2 class="ds-h">${it.n.replace(/\u00ad/g,'')}</h2><p>${it.d}</p>
+      <h3>Owned by</h3><div class="tags">${it.sets.map(discTag).join('')}</div>
+      <h3>Design-thinking phase</h3><div class="tags">${it.phases.map(phaseTag).join('')}</div>
+      <h3>Collaborate with</h3><div class="tags">${it.with.map(collabTag).join('')}</div>`;
+  } else if(type==='phase'){
+    const p=PHASES.find(x=>x.id===id), i=PHASES.indexOf(p);
+    panel.innerHTML=`<p class="eyebrow">Phase 0${i+1} of 05</p><h2 class="ds-h">${p.name}</h2><p>${p.desc}</p>
+      <h3>Disciplines doing the work</h3>${bars(m)}
+      <h3>${m.length} deliverables in this phase</h3>${itemList(m)}`;
+  } else if(type==='collab'){
+    const owners=KEYS.filter(k=>DISC[k].collab.includes(id));
+    panel.innerHTML=`<p class="eyebrow">Collaborator</p><h2 class="ds-h">${COLLABS[id]}</h2>
+      <p>Where you\u2019ll be working side by side with ${COLLABS[id].toLowerCase()}.</p>
+      <h3>Key partner for</h3><div class="tags">${owners.map(discTag).join('')||'<span class="ktag">Across the board</span>'}</div>
+      <h3>Involved in ${m.length} deliverables</h3>${itemList(m)}`;
+  }
+}
+
+function setFocus(type,id){
+  if(focus&&focus.type===type&&focus.id===id) focus=null; else focus={type,id};
+  apply();
+}
+
+/* ============================================================
+   EVENTS
+   ============================================================ */
+function activate(e,fn){ if(e.type==='click'||e.key==='Enter'||e.key===' '){ if(e.key===' ')e.preventDefault(); fn(); } }
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-phase],[data-collab],[data-go-disc],[data-go-phase],[data-go-collab],[data-go-item]');
+  if(!t) return;
+  if(t.dataset.phase) setFocus('phase',t.dataset.phase);
+  else if(t.dataset.collab) setFocus('collab',t.dataset.collab);
+  else if(t.dataset.goDisc){focus=null;setFocus('disc',t.dataset.goDisc)}
+  else if(t.dataset.goPhase){focus=null;setFocus('phase',t.dataset.goPhase)}
+  else if(t.dataset.goCollab){focus=null;setFocus('collab',t.dataset.goCollab)}
+  else if(t.dataset.goItem){focus=null;setFocus('item',+t.dataset.goItem)}
+});
+svg.addEventListener('click',e=>{
+  const it=e.target.closest('.item'); if(it) return setFocus('item',+it.dataset.i);
+  const dl=e.target.closest('.disc-label'); if(dl) return setFocus('disc',dl.dataset.disc);
+});
+svg.addEventListener('keydown',e=>{
+  const it=e.target.closest('.item'), dl=e.target.closest('.disc-label');
+  if(it) activate(e,()=>setFocus('item',+it.dataset.i));
+  else if(dl) activate(e,()=>setFocus('disc',dl.dataset.disc));
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&focus){focus=null;apply()} });
+document.getElementById('clear').addEventListener('click',()=>{focus=null;apply()});
+const btnD=document.getElementById('btn-diagram'), btnL=document.getElementById('btn-list');
+function view(list){svg.style.display=list?'none':'';document.getElementById('listview').hidden=!list;btnD.setAttribute('aria-pressed',String(!list));btnL.setAttribute('aria-pressed',String(list))}
+btnD.addEventListener('click',()=>view(false)); btnL.addEventListener('click',()=>view(true));
+
+const mq=matchMedia('(prefers-color-scheme: dark)');
+function syncTheme(){const t=document.documentElement.dataset.theme||(mq.matches?'night':'daylight');
+  document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===t)))}
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.addEventListener('click',()=>{
+  document.documentElement.dataset.theme=b.dataset.themeSet; try{localStorage.setItem('jl-theme',b.dataset.themeSet)}catch(e){} syncTheme()}));
+try{const saved=localStorage.getItem('jl-theme'); if(saved) document.documentElement.dataset.theme=saved}catch(e){}
+mq.addEventListener('change',syncTheme); syncTheme();
+
+layout(); renderSVG(); renderPhases(); renderCollabs(); renderList(); apply();
+</script>
+</body>
+</html>
