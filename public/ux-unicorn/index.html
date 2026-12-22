@@ -677,6 +677,14 @@ svg#venn{display:block;width:100%;height:auto;max-height:88vh;margin:0 auto}
 .sidecol{position:sticky;top:var(--p-space-300)}
 .groupbar{display:flex;flex-direction:column;gap:var(--p-space-100);margin-bottom:var(--p-space-200)}
 .side{padding:var(--p-space-500);min-height:200px}
+.side.tl{min-height:0;margin-top:var(--p-space-200)}
+.tl-cat{border-top:1px solid var(--ds-border-divider);padding-top:var(--p-space-300);margin-top:var(--p-space-300)}
+.tl-cat:first-of-type{border-top:0;padding-top:0}
+.side .tl-cat h3{font-family:var(--ds-heading-font);font-weight:var(--ds-heading-weight);font-size:var(--p-font-size-500);
+  letter-spacing:0;text-transform:none;color:var(--ds-text-heading);margin:0 0 var(--p-space-100)}
+.tl-cat ul{margin:0 0 var(--p-space-200);padding-left:var(--p-space-400);color:var(--ds-text-body);font-size:var(--p-font-size-300)}
+.tl-cat li{margin:var(--p-space-25) 0}
+.ktag[aria-current="true"]{background:var(--ds-action-primary);border-color:var(--ds-action-primary);color:var(--ds-action-on-primary)}
 .item .gring{fill:none;stroke:var(--ds-text-default);stroke-width:1.25;opacity:0;transition:opacity var(--ds-duration) var(--ds-ease)}
 .item.grouped .gring{opacity:1}
 tr.grouped td:first-child{box-shadow:inset 3px 0 0 var(--ds-border-focus)}
@@ -755,6 +763,7 @@ kbd{font-family:var(--ds-font-sans);border:1px solid var(--ds-border-strong);bor
         <div class="switcher" id="groups" role="group" aria-labelledby="group-h"></div>
       </div>
       <aside class="panel side" id="panel" aria-live="polite"></aside>
+      <aside class="panel side tl" id="tl-panel" aria-live="polite" aria-label="Team Leader support"></aside>
     </div>
   </div>
 
@@ -818,6 +827,28 @@ const GROUPS = {
     'Success metrics','Product roadmaps','Full lifecycle mapping','Define problems','Service blueprints','Personas',
     'Competitive analysis','Research & discovery','User stories']}
 };
+
+/* Team Leader: one profile covering team leader, project manager and product owner work.
+   items: deliverables each category supports ('*' = all of them). */
+const TEAM_LEADER = [
+  {name:'Adoption', resp:['Makes the design system the expected way to build','Gets developers committed to building with its components and patterns',
+    'Sets up decisions about who owns the system and how changes get approved','Builds its upkeep into the sprint plan'],
+   items:['Design systems','Design tokens','Component libraries','Style guides','Assets','Front-end code','Accessibility','Interaction design','Motion & microinteractions']},
+  {name:'Prioritization & roadmapping', resp:['Owns and ranks the backlog','Makes the trade-off calls','Sets what goes in each release and how often releases ship',
+    'Translates business goals into problems to solve'],
+   items:['Product roadmaps','User stories','Define problems','Full lifecycle mapping','Iterative feature updates']},
+  {name:'Alignment & sponsorship', resp:['Secures stakeholder buy-in','Convenes workshops and reviews','Gets decisions made and recorded','Removes political blockers and protects design time'],
+   items:['Stakeholder workshops','Service blueprints','Define problems','Full lifecycle mapping','Wireframes','User flows']},
+  {name:'Research access', resp:['Opens doors to users and staff','Approves time and incentives for research','Helps recruit participants','Shares support data and existing data'],
+   items:['Research & discovery','Personas','User journeys','Competitive analysis','Card sorting & tree testing','Usability']},
+  {name:'Measurement', resp:['Agrees on what success means','Provides access to analytics','Reports outcomes up the chain','Sets aside time to revisit shipped features'],
+   items:['Success metrics','Iterative feature updates','Usability']},
+  {name:'Delivery & handoff', resp:['Plans sprints and secures developer capacity','Owns acceptance criteria','Schedules QA cycles','Keeps handoff and documentation moving'],
+   items:['Prototypes','Package design deliverables','Design QA','Product documentation','Front-end code']},
+  {name:'Content & standards governance', resp:['Names content owners and subject-matter experts','Routes brand, compliance and accessibility sign-off','Settles disputes over naming and structure'],
+   items:['Content design','Information hierarchy','Taxonomy & labeling','Navigation','Sitemaps','Visual design','Visual hierarchy','Style guides','Assets']},
+  {name:'Advocacy & growth', resp:['Champions the UX role','Backs scope and title','Funds tools and training','Makes the work visible to leadership'], items:['*']}
+];
 
 const ITEMS = [
   // Information Architecture
@@ -1053,7 +1084,27 @@ function bars(items){
   return `<ul class="bars">${counts.map(([k,n])=>`<li><span class="lab">${sw(k)}${DISC[k].name}</span><span class="bar"><i style="width:${n/max*100}%;background:${DISC[k].color}"></i></span><span>${n}</span></li>`).join('')}</ul>`;
 }
 
+function tlCats(it){return TEAM_LEADER.filter(c=>c.items.includes('*')||c.items.some(n=>norm(n)===norm(it.n)))}
+function tlPills(c,current){
+  if(c.items.includes('*')) return `<span class="ktag">All deliverables</span>`;
+  return c.items.map(n=>{const i=ITEMS.findIndex(it=>norm(it.n)===norm(n)); const it=ITEMS[i];
+    return `<button type="button" class="ktag" data-go-item="${i}"${it===current?' aria-current="true"':''}>${it.n.replace(/\u00ad/g,'')}</button>`}).join('');
+}
+function renderTL(){
+  const box=document.getElementById('tl-panel');
+  if(focus&&focus.type==='item'){
+    const it=ITEMS[focus.id], cats=tlCats(it);
+    box.innerHTML=`<p class="eyebrow">Supported by the Team Leader</p><h2 class="ds-h">Team Leader</h2>
+      <p>How the Team Leader supports <b>${it.n.replace(/\u00ad/g,'')}</b>.</p>`+
+      cats.map(c=>`<section class="tl-cat"><h3>${c.name}</h3><ul>${c.resp.map(r=>`<li>${r}</li>`).join('')}</ul><div class="tags">${tlPills(c,it)}</div></section>`).join('');
+  } else {
+    box.innerHTML=`<p class="eyebrow">Supported by the Team Leader</p><h2 class="ds-h">Team Leader</h2>
+      <p>One profile covering team leadership, project management and product ownership. Select a deliverable to see how the Team Leader supports it.</p>
+      <div class="tags">${TEAM_LEADER.map(c=>`<span class="ktag">${c.name}</span>`).join('')}</div>`;
+  }
+}
 function renderPanel(m){
+  renderTL();
   if(!focus&&group){
     const g=GROUPS[group], its=groupItems(group);
     const also=its.filter(it=>Object.keys(GROUPS).some(k=>k!==group&&groupItems(k).includes(it)));
