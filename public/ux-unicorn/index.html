@@ -1061,11 +1061,11 @@ function apply(){
   const m=matchSet();
   const gset=new Set(group?groupItems(group):[]);
   ITEMS.forEach((it,i)=>{
-    const on=!m||m.includes(it);
+    const inG=!!group&&gset.has(it);
+    const on=(!m||m.includes(it))&&(!group||inG);
     it.g.classList.toggle('dim',!on);
     it.g.classList.toggle('hit',!!m&&on&&focus.type!=='item');
     it.g.classList.toggle('selected',!!focus&&focus.type==='item'&&focus.id===i);
-    const inG=!!group&&gset.has(it);
     it.g.classList.toggle('grouped',inG);
     const row=document.querySelector(`tr[data-row="${i}"]`); if(row){row.classList.toggle('dim',!on);row.classList.toggle('grouped',inG);}
   });
