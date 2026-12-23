@@ -684,6 +684,9 @@ svg#venn{display:block;width:100%;height:auto;max-height:88vh;margin:0 auto}
   letter-spacing:0;text-transform:none;color:var(--ds-text-heading);margin:0 0 var(--p-space-100)}
 .tl-cat ul{margin:0 0 var(--p-space-200);padding-left:var(--p-space-400);color:var(--ds-text-body);font-size:var(--p-font-size-300)}
 .tl-cat li{margin:var(--p-space-25) 0}
+.tl-head{display:flex;justify-content:space-between;align-items:center;gap:var(--p-space-200);flex-wrap:wrap}
+.tl-other{opacity:.7}
+.tl-cat{scroll-margin-top:var(--p-space-300)}
 .ktag[aria-current="true"]{background:var(--ds-action-primary);border-color:var(--ds-action-primary);color:var(--ds-action-on-primary)}
 .item .gring{fill:none;stroke:var(--ds-text-default);stroke-width:1.25;opacity:0;transition:opacity var(--ds-duration) var(--ds-ease)}
 .item.grouped .gring{opacity:1}
@@ -1090,19 +1093,35 @@ function tlPills(c,current){
   return c.items.map(n=>{const i=ITEMS.findIndex(it=>norm(it.n)===norm(n)); const it=ITEMS[i];
     return `<button type="button" class="ktag" data-go-item="${i}"${it===current?' aria-current="true"':''}>${it.n.replace(/\u00ad/g,'')}</button>`}).join('');
 }
+let tlAll=false;
+function tlSection(c,it){
+  const rel=it&&tlCats(it).includes(c);
+  return `<section class="tl-cat${it&&!rel?' tl-other':''}" id="tl-${TEAM_LEADER.indexOf(c)}"><h3>${c.name}</h3><ul>${c.resp.map(r=>`<li>${r}</li>`).join('')}</ul><div class="tags">${tlPills(c,it)}</div></section>`;
+}
 function renderTL(){
   const box=document.getElementById('tl-panel');
-  if(focus&&focus.type==='item'){
-    const it=ITEMS[focus.id], cats=tlCats(it);
-    box.innerHTML=`<p class="eyebrow">Supported by the Team Leader</p><h2 class="ds-h">Team Leader</h2>
-      <p>How the Team Leader supports <b>${it.n.replace(/\u00ad/g,'')}</b>.</p>`+
-      cats.map(c=>`<section class="tl-cat"><h3>${c.name}</h3><ul>${c.resp.map(r=>`<li>${r}</li>`).join('')}</ul><div class="tags">${tlPills(c,it)}</div></section>`).join('');
+  const it=focus&&focus.type==='item'?ITEMS[focus.id]:null;
+  const head=`<div class="tl-head"><p class="eyebrow">Supported by the Team Leader</p>
+    <div class="switcher" role="group" aria-label="Team Leader categories">
+      <button type="button" data-tl="rel" aria-pressed="${!tlAll}">${it?'For this deliverable':'Overview'}</button>
+      <button type="button" data-tl="all" aria-pressed="${tlAll}">All 8 categories</button>
+    </div></div><h2 class="ds-h">Team Leader</h2>`;
+  if(tlAll){
+    box.innerHTML=head+`<p>${it?`All eight categories. The ones that support <b>${it.n.replace(/\u00ad/g,'')}</b> are shown at full strength, with its pill filled in.`:'One profile covering team leadership, project management and product ownership, and every deliverable each category supports.'}</p>`+
+      TEAM_LEADER.map(c=>tlSection(c,it)).join('');
+  } else if(it){
+    box.innerHTML=head+`<p>How the Team Leader supports <b>${it.n.replace(/\u00ad/g,'')}</b>.</p>`+tlCats(it).map(c=>tlSection(c,it)).join('');
   } else {
-    box.innerHTML=`<p class="eyebrow">Supported by the Team Leader</p><h2 class="ds-h">Team Leader</h2>
-      <p>One profile covering team leadership, project management and product ownership. Select a deliverable to see how the Team Leader supports it.</p>
-      <div class="tags">${TEAM_LEADER.map(c=>`<span class="ktag">${c.name}</span>`).join('')}</div>`;
+    box.innerHTML=head+`<p>One profile covering team leadership, project management and product ownership. Select a deliverable to see how the Team Leader supports it, or view all 8 categories.</p>
+      <div class="tags">${TEAM_LEADER.map((c,i)=>`<button type="button" class="ktag" data-tl-cat="${i}">${c.name}</button>`).join('')}</div>`;
   }
 }
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-tl],[data-tl-cat]'); if(!b) return;
+  if(b.dataset.tl){ tlAll=b.dataset.tl==='all'; renderTL(); return; }
+  tlAll=true; renderTL();
+  const sec=document.getElementById('tl-'+b.dataset.tlCat); if(sec) sec.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+});
 function renderPanel(m){
   renderTL();
   if(!focus&&group){
